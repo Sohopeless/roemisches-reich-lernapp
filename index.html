@@ -314,6 +314,37 @@
     .quiz-feedback .nur-falsch  { color: #7a2e2e; font-weight: bold; }
     .quiz-feedback.war-richtig .nur-falsch,
     .quiz-feedback.war-falsch .nur-richtig { display: none; }
+
+    /* Fassaden-Karten (Kapitel 4) */
+    .fassade {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 8px 0 22px;
+    }
+    .fassade-karte {
+      min-height: 120px;
+      padding: 12px 10px;
+      border-radius: 6px;
+      border: 2px solid #b89a6a;
+      background: #f8f1e2;
+      font-family: inherit;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: #2b1d14;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .fassade-karte:hover { transform: translateY(-2px); }
+    .fassade-karte .hinten { display: none; }
+    .fassade-karte.umgedreht { background: #3a2419; border-color: #3a2419; color: #f4e9d8; }
+    .fassade-karte.umgedreht .vorne { display: none; }
+    .fassade-karte.umgedreht .hinten { display: block; }
+    .fassade-karte .tipp { display: block; margin-top: 8px; font-size: 0.75rem; font-style: italic; opacity: 0.7; }
+    @media (max-width: 520px) {
+      .fassade { grid-template-columns: 1fr; }
+      .fassade-karte { min-height: 0; }
+    }
   </style>
 </head>
 <body>
@@ -749,10 +780,147 @@
           Er wird sich irren.
         </p>
 
-        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-4').classList.add('aktiv')">
+        <button class="weiter-button gesperrt" onclick="zeigeKapitel(4)">
           Weiter zu Kapitel 4
         </button>
-        <p class="hinweis" id="hinweis-kapitel-4">Kapitel 4 folgt in Kürze …</p>
+      </div>
+    </section>
+
+    <!-- ================= KAPITEL 4 ================= -->
+    <section class="kapitel" id="kapitel-4">
+      <h1>Kapitel 4 &middot; Der erste Bürger</h1>
+      <p class="datum">Rom, 27 v. Chr. – siebzehn Jahre später</p>
+
+      <p>
+        Lucius hat sich geirrt. Octavian besiegte Caesars Mörder, dann seinen Rivalen Marcus Antonius und Königin Kleopatra von Ägypten. Nach fast zwanzig Jahren Bürgerkrieg ist er der mächtigste Mann der Welt.
+      </p>
+      <p>
+        Heute spricht er im Senat – und du traust deinen Ohren nicht: Octavian gibt seine ganze Macht an Senat und Volk zurück. „Die Republik ist wiederhergestellt", verkündet er.
+      </p>
+
+      <div class="entscheidung" data-fortsetzung="fortsetzung-augustus">
+        <p class="quiz-frage">Wie reagierst du?</p>
+        <button class="antwort" onclick="entscheide(this, 'jubeln')">Jubeln – endlich ist die Republik zurück!</button>
+        <button class="antwort" onclick="entscheide(this, 'misstrauen')">Misstrauisch bleiben – das kann nicht alles sein.</button>
+      </div>
+
+      <div class="versteckt" id="fortsetzung-augustus">
+        <p data-nur-wahl="jubeln">
+          Du jubelst mit dem ganzen Senat. Dann bitten die Senatoren Octavian, die wichtigsten Provinzen und Heere doch weiter zu führen. Er „lässt sich überreden".
+        </p>
+        <p data-nur-wahl="misstrauen">
+          Du bleibst still. Und tatsächlich: Die Senatoren bitten Octavian, die wichtigsten Provinzen und Heere weiter zu führen. Er „lässt sich überreden". Natürlich.
+        </p>
+        <p>
+          Zum Dank bekommt er einen Ehrennamen: <strong>Augustus</strong>, „der Erhabene". König nennt er sich nie. Er ist nur der <em>princeps</em>, der „erste Bürger". Seine Herrschaft heißt deshalb
+          <span class="begriff" onclick="document.getElementById('begriff-prinzipat').classList.toggle('aktiv')">Prinzipat</span>.
+        </p>
+        <div class="erklaerbox" id="begriff-prinzipat">
+          <strong>Prinzipat</strong> (von <em>princeps</em>, „erster Bürger"): die Herrschaftsform, die Augustus erfand. Nach außen gab es weiter Senat, Konsuln und Wahlen. In Wirklichkeit bestimmte der Princeps alles Wichtige – vor allem über das Heer.
+        </div>
+
+        <p>
+          Wie viel Republik steckt noch drin? <em>(Klicke auf die Karten, um hinter die Fassade zu schauen.)</em>
+        </p>
+        <div class="fassade">
+          <button class="fassade-karte" onclick="this.classList.toggle('umgedreht')">
+            <span class="vorne">Der Senat tagt weiter.<span class="tipp">umdrehen</span></span>
+            <span class="hinten">… aber er beschließt fast immer, was Augustus will.</span>
+          </button>
+          <button class="fassade-karte" onclick="this.classList.toggle('umgedreht')">
+            <span class="vorne">Es gibt weiter Konsuln und Wahlen.<span class="tipp">umdrehen</span></span>
+            <span class="hinten">… aber gewählt wird meist, wen Augustus empfiehlt.</span>
+          </button>
+          <button class="fassade-karte" onclick="this.classList.toggle('umgedreht')">
+            <span class="vorne">Das Heer dient dem Staat.<span class="tipp">umdrehen</span></span>
+            <span class="hinten">… aber die Soldaten schwören Augustus Treue, und er bezahlt sie.</span>
+          </button>
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-frage">Was war das Besondere am Prinzipat?</p>
+          <button class="antwort">Augustus ließ sich zum König krönen.</button>
+          <button class="antwort">Der Senat wurde abgeschafft.</button>
+          <button class="antwort" data-richtig="ja">Die Republik sah von außen gleich aus – aber ein Mann hatte die eigentliche Macht.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Du hast die Fassade durchschaut.</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Augustus wäre zufrieden: Sein Trick hat bei dir funktioniert.</p>
+            <p>Anders als Caesar schaffte Augustus die Republik nicht offen ab. Er ließ ihre Fassade stehen – und bestimmte trotzdem allein.</p>
+          </div>
+        </div>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          Auch heute wird in manchen Staaten gewählt, ohne dass die Wahlen frei sind – etwa in Russland, wo echte Gegenkandidaten ausgeschlossen oder verfolgt werden. Außen Demokratie, innen Alleinherrschaft.
+        </div>
+
+        <p class="datum" style="margin-top: 28px;">Rom, die Jahre danach</p>
+        <p>
+          Augustus geht noch weiter: Weil Caesar nach seinem Tod zum Gott erklärt wurde, nennt er sich „Sohn des Göttlichen". In den Provinzen opfern ihm die Menschen in eigenen Tempeln. Das ist der
+          <span class="begriff" onclick="document.getElementById('begriff-kaiserkult').classList.toggle('aktiv')">Kaiserkult</span>.
+        </p>
+        <div class="erklaerbox" id="begriff-kaiserkult">
+          <strong>Kaiserkult:</strong> die Verehrung des Herrschers wie einen Gott – mit Tempeln, Opfern und Gebeten. Nach seinem Tod wurde Augustus offiziell zum Gott erklärt.
+        </div>
+        <p>
+          Lucius, inzwischen grauhaarig, murmelt: „Gegen einen Konsul konnte man stimmen. Aber gegen einen Gott?"
+        </p>
+
+        <div class="quiz">
+          <p class="quiz-frage">Wozu diente der Kaiserkult?</p>
+          <button class="antwort">Augustus glaubte wirklich, er sei unsterblich.</button>
+          <button class="antwort" data-richtig="ja">Wer den Herrscher wie einen Gott verehrt, stellt seine Macht nicht in Frage.</button>
+          <button class="antwort">Ein altes Gesetz schrieb vor, jeden Konsul zu verehren.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Lucius nickt düster. „Genau das meine ich."</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Lucius seufzt. „Denk doch mal nach, wem das nützt."</p>
+            <p>Der Kaiserkult machte Kritik am Herrscher fast zu einer Sünde gegen die Götter. So wurde seine Macht noch sicherer.</p>
+          </div>
+        </div>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          In Nordkorea werden die Herrscher bis heute fast wie Götter verehrt: Ihre Bilder hängen überall, und Kritik an ihnen ist streng verboten. Man spricht von einem <em>Personenkult</em>.
+        </div>
+
+        <p>
+          Und das Volk? Augustus verteilt Getreide und veranstaltet prächtige Spiele: Wagenrennen, Gladiatorenkämpfe, Tierhetzen. Wer satt und gut unterhalten ist, fragt selten, wer eigentlich regiert. Später nennt man das
+          <span class="begriff" onclick="document.getElementById('begriff-brot').classList.toggle('aktiv')">Brot und Spiele</span>.
+        </p>
+        <div class="erklaerbox" id="begriff-brot">
+          <strong>Brot und Spiele:</strong> ein Ausdruck des römischen Dichters Juvenal (um 100 n. Chr.). Er spottete, das Volk wolle nur noch zwei Dinge – Brot und Spiele – und habe die Politik vergessen.
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-frage">Was ist mit „Brot und Spiele" gemeint?</p>
+          <button class="antwort">Eine Belohnung für Soldaten nach einem Sieg.</button>
+          <button class="antwort" data-richtig="ja">Herrscher halten das Volk mit Essen und Unterhaltung zufrieden, damit es sich nicht um Politik kümmert.</button>
+          <button class="antwort">Ein Fest, bei dem der Kaiser vom Volk gewählt wurde.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Juvenal hätte dir applaudiert.</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Zu viel Wagenrennen geschaut?</p>
+            <p>Getreide und Spiele machten die Menschen zufrieden – dass sie kaum noch mitbestimmen durften, störte nur wenige.</p>
+          </div>
+        </div>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          „Brot und Spiele" sagt man bis heute, wenn Politiker mit Geschenken oder großen Events von wichtigen Problemen ablenken wollen.
+        </div>
+
+        <p>
+          Als Augustus 14 n. Chr. stirbt, <em>erbt</em> sein Stiefsohn Tiberius die Macht – wie in einer Monarchie. Viele weitere Alleinherrscher folgen: Das
+          <span class="begriff" onclick="document.getElementById('begriff-kaisertum').classList.toggle('aktiv')">Kaisertum</span>
+          hat begonnen.
+        </p>
+        <div class="erklaerbox" id="begriff-kaisertum">
+          <strong>Kaisertum:</strong> die Herrschaft eines Kaisers. Das Wort „Kaiser" kommt von <em>Caesar</em> – sein Name wurde zum Titel aller späteren Herrscher. Auch das russische Wort „Zar" stammt davon.
+        </div>
+
+        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-5').classList.add('aktiv')">
+          Weiter zum Rückblick
+        </button>
+        <p class="hinweis" id="hinweis-kapitel-5">Kapitel 5 folgt in Kürze …</p>
       </div>
     </section>
   </main>
