@@ -154,10 +154,173 @@
     @media (prefers-reduced-motion: reduce) {
       .illustration * { animation: none !important; }
     }
+
+    /* Kapitel */
+    .kapitel { display: none; }
+    .kapitel.aktiv { display: block; }
+    .versteckt { display: none; }
+    .weiter-button.gesperrt { display: none; }
+
+    /* Ansehen-Anzeige */
+    .ansehen-anzeige {
+      display: none;
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      background: #7a2e2e;
+      color: #f4e9d8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+    .ansehen-anzeige.sichtbar { display: block; }
+    .ansehen-anzeige.plus  { animation: ansehen-plus 0.8s ease-out; }
+    .ansehen-anzeige.minus { animation: ansehen-minus 0.8s ease-out; }
+    @keyframes ansehen-plus {
+      0% { transform: scale(1); background: #7a2e2e; }
+      30% { transform: scale(1.2); background: #4f7a2e; }
+      100% { transform: scale(1); background: #7a2e2e; }
+    }
+    @keyframes ansehen-minus {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); background: #3a2419; }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .ansehen-delta {
+      position: absolute;
+      right: 10px;
+      top: 100%;
+      font-size: 1.1rem;
+      animation: delta-schweben 1.2s ease-out forwards;
+    }
+    .ansehen-delta.plus  { color: #4f7a2e; }
+    .ansehen-delta.minus { color: #7a2e2e; }
+    @keyframes delta-schweben {
+      from { opacity: 1; transform: translateY(0); }
+      to   { opacity: 0; transform: translateY(18px); }
+    }
+
+    /* Info- und Gegenwartsboxen */
+    .infobox, .heute-box {
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 0 0 22px;
+      font-size: 0.97rem;
+      line-height: 1.55;
+    }
+    .infobox {
+      background: #e8d9bd;
+      border: 1px dashed #7a2e2e;
+    }
+    .heute-box {
+      background: #dfe6ea;
+      border-left: 4px solid #3d5a6c;
+      font-size: 0.93rem;
+    }
+    .heute-label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #3d5a6c;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Schaubild der Republik */
+    .schaubild {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .schaubild-karte {
+      flex: 1;
+      background: #f8f1e2;
+      border: 2px solid #7a2e2e;
+      border-radius: 6px;
+      padding: 12px 6px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #2b1d14;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .schaubild-karte:hover { transform: translateY(-2px); background: #fff; }
+    .schaubild-karte.gewaehlt { background: #7a2e2e; color: #f4e9d8; }
+    .schaubild-karte small { display: block; font-weight: normal; font-size: 0.8rem; margin-top: 4px; }
+    .schaubild-pfeil {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #4a3a28;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .schaubild-pfeil .hoch { display: none; }
+    .info-ausgabe {
+      background: #e8d9bd;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+      min-height: 3em;
+    }
+    @media (max-width: 520px) {
+      .scene { padding: 24px 20px; }
+      .schaubild { flex-direction: column; align-items: stretch; }
+      .schaubild-pfeil .quer { display: none; }
+      .schaubild-pfeil .hoch { display: inline; }
+    }
+
+    /* Quiz und Entscheidungen */
+    .quiz, .entscheidung {
+      background: #efe0c4;
+      border-left: 4px solid #b08a3e;
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin: 0 0 22px;
+    }
+    .quiz-frage { font-weight: bold; margin-bottom: 12px; }
+    .antwort {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 10px 14px;
+      background: #f8f1e2;
+      border: 1px solid #b89a6a;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #2b1d14;
+      cursor: pointer;
+    }
+    .antwort:hover:not(:disabled) { background: #fff; }
+    .antwort:disabled { cursor: default; opacity: 0.75; }
+    .antwort.richtig { background: #d8e6c3; border-color: #4f7a2e; opacity: 1; }
+    .antwort.falsch  { background: #f0c9c0; border-color: #7a2e2e; opacity: 1; }
+    .antwort.gewaehlt { background: #e8d9bd; border-color: #7a2e2e; opacity: 1; }
+    .quiz-feedback { display: none; margin-top: 12px; font-size: 0.95rem; }
+    .quiz-feedback.aktiv { display: block; }
+    .quiz-feedback p { font-size: 0.95rem; margin-bottom: 8px; }
+    .quiz-feedback .nur-richtig { color: #3f6324; font-weight: bold; }
+    .quiz-feedback .nur-falsch  { color: #7a2e2e; font-weight: bold; }
+    .quiz-feedback.war-richtig .nur-falsch,
+    .quiz-feedback.war-falsch .nur-richtig { display: none; }
   </style>
 </head>
 <body>
+  <div class="ansehen-anzeige" id="ansehen-anzeige" aria-live="polite">Ansehen: <span class="wert">50</span></div>
+
   <main class="scene">
+    <section class="kapitel aktiv" id="kapitel-1">
     <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Ein römischer Senator in Toga steht bei Sonnenaufgang auf dem Forum vor der Kurie, im Hintergrund tuscheln zwei andere Senatoren">
       <defs>
         <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
@@ -323,12 +486,17 @@
       – einer von rund 600 Männern, die über das Schicksal Roms entscheiden.
     </p>
     <div class="erklaerbox" id="begriff-republik">
-      <strong>Republik:</strong> eine Staatsform ohne Alleinherrscher. Niemand soll auf Dauer allein die Macht haben – stattdessen gibt es gewählte Ämter mit begrenzter Amtszeit und mehrere Institutionen, die sich gegenseitig kontrollieren. Auch viele Staaten heute, zum Beispiel Deutschland, sind in diesem Sinn Republiken: Macht wird gewählt und ist zeitlich begrenzt.
+      <strong>Republik:</strong> eine Staatsform ohne Alleinherrscher. Niemand soll auf Dauer allein die Macht haben – stattdessen gibt es gewählte Ämter mit begrenzter Amtszeit und mehrere Institutionen, die sich gegenseitig kontrollieren.
     </div>
 
     <p>
       Seit fast 450 Jahren hat kein König mehr über diese Stadt geherrscht. Die Römer sind stolz darauf: Niemand soll allein die Macht haben. Stattdessen gibt es gewählte Ämter, feste Amtszeiten und einen Senat, der gemeinsam berät.
     </p>
+
+    <div class="heute-box">
+      <span class="heute-label">Und heute?</span>
+      Auch Deutschland ist eine Republik – der offizielle Name lautet ja <em>Bundesrepublik</em> Deutschland. An der Spitze steht kein König, sondern ein Bundespräsident, der für fünf Jahre gewählt wird.
+    </div>
 
     <p>
       Heute Morgen gehst du wie jeden Tag über das Forum Romanum zur Kurie, dem Versammlungsgebäude des Senats. Händler rufen ihre Waren aus, irgendwo streiten sich zwei Bürger über die letzte Wahl, ein Bettler murmelt etwas über „die, die sich für Könige halten". Du achtest kaum darauf – das Forum ist immer laut.
@@ -346,10 +514,211 @@
       Du schüttelst den Gedanken ab. Rom ist eine Republik. So etwas passiert hier nicht.
     </p>
 
-    <button class="weiter-button" onclick="document.getElementById('hinweis-weiter').classList.add('aktiv')">
+    <button class="weiter-button" onclick="zeigeKapitel(2)">
       Du betrittst die Kurie
     </button>
-    <p class="hinweis" id="hinweis-weiter">Kapitel 2 folgt in Kürze …</p>
+    </section>
+
+    <!-- ================= KAPITEL 2 ================= -->
+    <section class="kapitel" id="kapitel-2">
+      <h1>Kapitel 2 &middot; In der Kurie</h1>
+      <p class="datum">Rom, 60 v. Chr. – derselbe Morgen</p>
+
+      <div class="infobox">
+        <strong>Dein Ansehen:</strong> Im Senat zählt vor allem eines – wie sehr die anderen dich respektieren. Die Römer nannten das <em>dignitas</em>. Du startest mit <strong>50 Punkten</strong>. Kluge Antworten bringen dir Ansehen, Fehler kosten welches. Deinen Stand siehst du oben rechts.
+      </div>
+
+      <p>
+        Drinnen ist es kühl und voll. Hunderte Senatoren in weißen Togen sitzen dicht gedrängt auf Holzbänken. Vorne leitet einer der beiden Konsuln die Sitzung.
+      </p>
+      <p>
+        Neben dich setzt sich Lucius, ein junger Senator, gerade erst aufgenommen und sichtlich nervös. „Ehrlich gesagt", flüstert er, „verstehe ich noch nicht ganz, wer hier eigentlich was zu sagen hat."
+      </p>
+      <p>
+        Du malst ihm mit dem Finger drei Kästchen auf die Bank. <em>(Klicke auf die Kästchen.)</em>
+      </p>
+
+      <div class="schaubild">
+        <button class="schaubild-karte" onclick="zeigeInfo(this, 'volk')">Volksversammlung<small>die Bürger</small></button>
+        <div class="schaubild-pfeil"><span class="quer">wählt →</span><span class="hoch">↓ wählt jedes Jahr</span></div>
+        <button class="schaubild-karte" onclick="zeigeInfo(this, 'konsuln')">2 Konsuln<small>führen den Staat</small></button>
+        <div class="schaubild-pfeil"><span class="quer">← berät</span><span class="hoch">↑ berät</span></div>
+        <button class="schaubild-karte" onclick="zeigeInfo(this, 'senat')">Senat<small>ca. 600 Männer</small></button>
+      </div>
+      <div class="info-ausgabe" id="info-ausgabe"><em>Klicke auf ein Kästchen, um mehr zu erfahren.</em></div>
+
+      <p>
+        „Und warum ist das alles so kompliziert?", fragt Lucius. Weil die Römer schlechte Erfahrungen gemacht haben: Früher herrschten in Rom Könige – eine
+        <span class="begriff" onclick="document.getElementById('begriff-monarchie').classList.toggle('aktiv')">Monarchie</span>.
+        Der letzte König, Tarquinius „der Hochmütige", regierte so grausam, dass die Römer ihn der Überlieferung nach um 509 v. Chr. verjagten. Seitdem gilt: Nie wieder soll einer allein herrschen.
+      </p>
+      <div class="erklaerbox" id="begriff-monarchie">
+        <strong>Monarchie</strong> (griechisch: „Alleinherrschaft"): Ein Einzelner, meist ein König, herrscht auf Lebenszeit, und die Macht wird in der Familie vererbt.
+      </div>
+
+      <div class="heute-box">
+        <span class="heute-label">Und heute?</span>
+        Könige gibt es immer noch, zum Beispiel in Großbritannien oder Schweden. Sie haben aber kaum noch politische Macht – regiert wird dort von gewählten Politikern. Man spricht von einer <em>parlamentarischen Monarchie</em>.
+      </div>
+
+      <div class="quiz">
+        <p class="quiz-frage">„Moment", flüstert Lucius. „Wie lange bleibt so ein Konsul eigentlich im Amt?"</p>
+        <button class="antwort">Bis er stirbt.</button>
+        <button class="antwort" data-richtig="ja">Genau ein Jahr.</button>
+        <button class="antwort">So lange, wie der Senat ihn behalten will.</button>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen. Lucius nickt beeindruckt. „Nur ein Jahr? Dann kann ja keiner zu mächtig werden."</p>
+          <p class="nur-falsch">✘ −5 Ansehen. Der alte Senator hinter euch räuspert sich missbilligend.</p>
+          <p>Ein Konsul war genau ein Jahr im Amt. Danach musste er abtreten und durfte erst zehn Jahre später wieder Konsul werden.</p>
+        </div>
+      </div>
+
+      <div class="heute-box">
+        <span class="heute-label">Und heute?</span>
+        Auch heute gibt es Macht nur auf Zeit: Der Bundestag wird alle vier Jahre neu gewählt. Und in den USA darf ein Präsident höchstens zweimal gewählt werden – ganz ähnlich wie bei den römischen Konsuln soll niemand zu lange an der Macht bleiben.
+      </div>
+
+      <p>
+        Dann wird es ernst. Es geht um Gaius Julius Caesar, einen ehrgeizigen Feldherrn, der gerade siegreich aus Spanien zurückgekehrt ist. Er will zwei Dinge auf einmal: einen <strong>Triumphzug</strong> durch Rom feiern <em>und</em> sich zum <strong>Konsul</strong> wählen lassen.
+      </p>
+      <p>
+        Das Problem: Wer auf seinen Triumphzug wartet, darf die Stadt vorher nicht betreten. Wer Konsul werden will, muss sich aber persönlich in Rom zur Wahl melden. Caesar bittet den Senat um eine Ausnahme.
+      </p>
+
+      <div class="entscheidung" id="entscheidung-caesar">
+        <p class="quiz-frage">Wie willst du abstimmen?</p>
+        <button class="antwort" onclick="entscheide(this, 'für')">Für die Ausnahme – Caesar hat Rom gut gedient.</button>
+        <button class="antwort" onclick="entscheide(this, 'gegen')">Gegen die Ausnahme – Regeln gelten für alle.</button>
+      </div>
+
+      <div class="versteckt" id="fortsetzung-caesar">
+        <p>
+          Du willst gerade <span id="wahl-text"></span> die Ausnahme stimmen – da erhebt sich Marcus Porcius Cato, ein strenger Senator, der Caesar nicht ausstehen kann. Er beginnt zu reden. Und redet. Und redet.
+        </p>
+        <p>
+          Cato weiß genau: Eine Senatssitzung muss bei Sonnenuntergang enden. Also spricht er einfach so lange, bis es dunkel wird. Zur Abstimmung kommt es nie.
+        </p>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          Catos Trick gibt es immer noch: Im US-Senat versuchen Politiker manchmal, eine Abstimmung durch endlos lange Reden zu verhindern. Das nennt man „Filibuster".
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-frage">In der dritten Stunde von Catos Rede stupst Lucius dich an: „Wozu braucht man eigentlich zwei Konsuln? Einer würde doch reichen."</p>
+          <button class="antwort">Einer ist für den Krieg zuständig, der andere für den Frieden.</button>
+          <button class="antwort" data-richtig="ja">Damit keiner allein entscheiden kann – jeder kann den anderen blockieren.</button>
+          <button class="antwort">Weil ein Konsul allein zu viel Arbeit hätte.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. „Ah", sagt Lucius, „damit keiner König spielen kann."</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Lucius runzelt die Stirn. Sogar er ahnt, dass das nicht stimmt.</p>
+            <p>Beide Konsuln hatten gleich viel Macht. Jeder konnte die Entscheidungen des anderen mit einem Einspruch stoppen. So sollte niemand allein bestimmen können – wie früher ein König.</p>
+          </div>
+        </div>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          Auch bei uns soll niemand allein bestimmen. Die Macht ist verteilt: Parlament, Regierung und Gerichte kontrollieren sich gegenseitig. Das nennt man <strong>Gewaltenteilung</strong>.
+        </div>
+
+        <div class="quiz">
+          <p class="quiz-frage">Was hat die Römische Republik mit Deutschland heute gemeinsam?</p>
+          <button class="antwort">Ein König hat am Ende das letzte Wort.</button>
+          <button class="antwort" data-richtig="ja">Wichtige Ämter werden durch Wahlen und nur auf Zeit vergeben.</button>
+          <button class="antwort">Nur Männer dürfen wählen.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Du würdest auch im Bundestag eine gute Figur machen.</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Hmm – in 2000 Jahren hat sich doch einiges verändert.</p>
+            <p>Gemeinsam ist die Idee: Macht gibt es nur auf Zeit und durch Wahlen. Aber vieles ist heute anders: In Rom durften nur männliche Bürger wählen. In Deutschland dürfen alle Staatsbürgerinnen und Staatsbürger ab 18 wählen – Frauen seit 1918.</p>
+          </div>
+        </div>
+
+        <p>
+          Am nächsten Tag hörst du die Nachricht: Caesar verzichtet auf seinen Triumphzug. Er kommt in die Stadt, um sich zur Wahl zu stellen. Konsul zu werden ist ihm wichtiger als jede Parade.
+        </p>
+        <p>
+          Und auf dem Forum geht ein Gerücht um: Caesar soll sich heimlich mit den zwei mächtigsten Männern Roms verbündet haben – mit <strong>Pompeius</strong>, dem berühmtesten Feldherrn, und mit <strong>Crassus</strong>, dem reichsten Mann der Stadt. Drei Männer, die zusammen vielleicht mehr Macht haben als der ganze Senat.
+        </p>
+        <p>
+          Lucius sieht dich an. „Das ist doch nicht verboten … oder?"<br>
+          Du antwortest nicht.
+        </p>
+
+        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-3').classList.add('aktiv')">
+          Weiter zu Kapitel 3
+        </button>
+        <p class="hinweis" id="hinweis-kapitel-3">Kapitel 3 folgt in Kürze …</p>
+      </div>
+    </section>
   </main>
+
+  <script>
+    let ansehen = 50;
+    const anzeige = document.getElementById('ansehen-anzeige');
+
+    function zeigeKapitel(nummer) {
+      document.querySelectorAll('.kapitel').forEach(k => k.classList.remove('aktiv'));
+      document.getElementById('kapitel-' + nummer).classList.add('aktiv');
+      if (nummer >= 2) anzeige.classList.add('sichtbar');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function aendereAnsehen(delta) {
+      ansehen += delta;
+      anzeige.querySelector('.wert').textContent = ansehen;
+      anzeige.classList.remove('plus', 'minus');
+      void anzeige.offsetWidth; // Animation neu starten
+      anzeige.classList.add(delta > 0 ? 'plus' : 'minus');
+      const schild = document.createElement('span');
+      schild.className = 'ansehen-delta ' + (delta > 0 ? 'plus' : 'minus');
+      schild.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+      anzeige.appendChild(schild);
+      setTimeout(() => schild.remove(), 1200);
+    }
+
+    const infoTexte = {
+      volk: '<strong>Volksversammlung:</strong> Hier stimmen die erwachsenen männlichen Bürger Roms ab. Sie wählen jedes Jahr die Beamten, zum Beispiel die Konsuln, und beschließen Gesetze. Frauen, Sklaven und Nicht-Römer durften nicht mitbestimmen.',
+      konsuln: '<strong>Konsuln:</strong> die zwei höchsten Beamten. Sie leiten die Regierung und führen im Krieg das Heer. Ihre Amtszeit: genau ein Jahr. Und weil es immer zwei sind, kann jeder den anderen blockieren.',
+      senat: '<strong>Senat:</strong> rund 600 erfahrene Männer, fast alle selbst frühere Beamte, Mitglied auf Lebenszeit. Der Senat kann keine Gesetze beschließen, aber er berät die Beamten – und wer seinen Rat ignoriert, bekommt mächtig Ärger. Das ist dein Arbeitsplatz.'
+    };
+
+    function zeigeInfo(karte, schluessel) {
+      document.querySelectorAll('.schaubild-karte').forEach(k => k.classList.remove('gewaehlt'));
+      karte.classList.add('gewaehlt');
+      document.getElementById('info-ausgabe').innerHTML = infoTexte[schluessel];
+    }
+
+    function entscheide(knopf, wahl) {
+      const box = document.getElementById('entscheidung-caesar');
+      box.querySelectorAll('.antwort').forEach(b => b.disabled = true);
+      knopf.classList.add('gewaehlt');
+      document.getElementById('wahl-text').textContent = wahl;
+      document.getElementById('fortsetzung-caesar').classList.remove('versteckt');
+    }
+
+    function pruefeKapitelFertig(kapitel) {
+      const offen = kapitel.querySelectorAll('.quiz:not(.beantwortet)').length;
+      if (offen === 0) {
+        kapitel.querySelectorAll('.weiter-button.gesperrt').forEach(b => b.classList.remove('gesperrt'));
+      }
+    }
+
+    document.querySelectorAll('.quiz').forEach(quiz => {
+      quiz.querySelectorAll('.antwort').forEach(knopf => {
+        knopf.addEventListener('click', () => {
+          const richtig = knopf.dataset.richtig === 'ja';
+          quiz.querySelectorAll('.antwort').forEach(b => {
+            b.disabled = true;
+            if (b.dataset.richtig === 'ja') b.classList.add('richtig');
+          });
+          if (!richtig) knopf.classList.add('falsch');
+          quiz.querySelector('.quiz-feedback').classList.add('aktiv', richtig ? 'war-richtig' : 'war-falsch');
+          quiz.classList.add('beantwortet');
+          aendereAnsehen(richtig ? 10 : -5);
+          pruefeKapitelFertig(quiz.closest('.kapitel'));
+        });
+      });
+    });
+  </script>
 </body>
 </html>
