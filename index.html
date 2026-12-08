@@ -345,6 +345,62 @@
       .fassade { grid-template-columns: 1fr; }
       .fassade-karte { min-height: 0; }
     }
+
+    /* Zeitstrahl (Kapitel 5) */
+    .ereignis {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 10px 14px;
+      background: #f8f1e2;
+      border: 1px solid #b89a6a;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #2b1d14;
+      cursor: pointer;
+    }
+    .ereignis:hover:not(:disabled) { background: #fff; }
+    .ereignis .jahr { display: none; font-weight: bold; color: #3f6324; white-space: nowrap; }
+    .ereignis { order: 10; }
+    .ereignis.platziert { background: #d8e6c3; border-color: #4f7a2e; cursor: default; }
+    .ereignis.platziert .jahr { display: inline; }
+    .ereignis.fehler { animation: ereignis-fehler 0.4s; background: #f0c9c0; }
+    @keyframes ereignis-fehler {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .zeitstrahl-liste { display: flex; flex-direction: column; }
+
+    /* Auswertung */
+    .auswertung {
+      text-align: center;
+      background: #3a2419;
+      color: #f4e9d8;
+      border-radius: 6px;
+      padding: 24px 22px;
+      margin-top: 28px;
+    }
+    .auswertung .punkte { font-size: 2.2rem; font-weight: bold; margin: 6px 0; }
+    .auswertung .rang { font-size: 1.15rem; font-weight: bold; color: #e8b979; margin-bottom: 6px; }
+    .auswertung .rang-text { font-style: italic; margin-bottom: 20px; }
+    .auswertung ul {
+      text-align: left;
+      background: #f4e9d8;
+      color: #2b1d14;
+      border-radius: 4px;
+      padding: 14px 18px 14px 34px;
+      margin: 0 0 18px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .auswertung h2 { font-size: 1rem; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 10px; }
+    .auswertung .weiter-button { background: #e8b979; color: #2b1d14; }
+    .auswertung .weiter-button:hover { background: #f1c98a; }
   </style>
 </head>
 <body>
@@ -917,10 +973,103 @@
           <strong>Kaisertum:</strong> die Herrschaft eines Kaisers. Das Wort „Kaiser" kommt von <em>Caesar</em> – sein Name wurde zum Titel aller späteren Herrscher. Auch das russische Wort „Zar" stammt davon.
         </div>
 
-        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-5').classList.add('aktiv')">
+        <button class="weiter-button gesperrt" onclick="zeigeKapitel(5)">
           Weiter zum Rückblick
         </button>
-        <p class="hinweis" id="hinweis-kapitel-5">Kapitel 5 folgt in Kürze …</p>
+      </div>
+    </section>
+
+    <!-- ================= KAPITEL 5 ================= -->
+    <section class="kapitel" id="kapitel-5">
+      <h1>Kapitel 5 &middot; Rückblick</h1>
+      <p class="datum">Rom, viele Jahre später</p>
+
+      <p>
+        Du sitzt mit Lucius auf den Stufen der Kurie. Ihr seid beide alt geworden. Unten auf dem Forum steht eine Statue des Augustus.
+      </p>
+      <p>
+        „Weißt du noch?", fragt Lucius. „Damals dachten wir: So etwas passiert hier nicht. Wann genau haben wir die Republik eigentlich verloren?"
+      </p>
+
+      <div class="quiz zeitstrahl" id="zeitstrahl">
+        <p class="quiz-frage">Geht die Ereignisse gemeinsam durch: Klicke sie in der richtigen Reihenfolge an – vom frühesten zum spätesten.</p>
+        <div class="zeitstrahl-liste">
+          <button class="ereignis" data-platz="4" onclick="ordneEreignis(this)"><span class="jahr">44 v. Chr.</span> Caesar wird an den Iden des März ermordet.</button>
+          <button class="ereignis" data-platz="1" onclick="ordneEreignis(this)"><span class="jahr">509 v. Chr.</span> Die Römer verjagen ihren letzten König.</button>
+          <button class="ereignis" data-platz="5" onclick="ordneEreignis(this)"><span class="jahr">27 v. Chr.</span> Octavian wird zu Augustus – das Prinzipat beginnt.</button>
+          <button class="ereignis" data-platz="2" onclick="ordneEreignis(this)"><span class="jahr">60 v. Chr.</span> Caesar, Pompeius und Crassus verbünden sich.</button>
+          <button class="ereignis" data-platz="3" onclick="ordneEreignis(this)"><span class="jahr">49 v. Chr.</span> Caesar überschreitet den Rubikon.</button>
+        </div>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen für den vollständigen Zeitstrahl.</p>
+          <p>Lucius schweigt lange. Dann sagt er: „Es gab gar keinen einzelnen Tag. Es ging Schritt für Schritt."</p>
+        </div>
+      </div>
+
+      <p><strong>Zum Schluss eine Blitzrunde:</strong></p>
+
+      <div class="quiz">
+        <p class="quiz-frage">Ein Staat ohne König, in dem Ämter durch Wahlen und nur auf Zeit vergeben werden, heißt …</p>
+        <button class="antwort">Monarchie</button>
+        <button class="antwort" data-richtig="ja">Republik</button>
+        <button class="antwort">Prinzipat</button>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen.</p>
+          <p class="nur-falsch">✘ −5 Ansehen.</p>
+          <p>Republik: keine Alleinherrschaft, sondern gewählte Ämter auf Zeit. In einer Monarchie herrscht ein Einzelner, meist ein König.</p>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <p class="quiz-frage">Ein Herrscher wird mit Tempeln und Opfern wie ein Gott verehrt. Das nennt man …</p>
+        <button class="antwort">Brot und Spiele</button>
+        <button class="antwort">Kaisertum</button>
+        <button class="antwort" data-richtig="ja">Kaiserkult</button>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen.</p>
+          <p class="nur-falsch">✘ −5 Ansehen.</p>
+          <p>Kaiserkult: die Verehrung des Herrschers wie einen Gott. Kaisertum ist dagegen einfach die Herrschaft von Kaisern.</p>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <p class="quiz-frage">Welcher Satz beschreibt den Weg von der Republik zum Kaisertum am besten?</p>
+        <button class="antwort">Das Volk wählte Augustus in einer freien Wahl zum König.</button>
+        <button class="antwort" data-richtig="ja">Mächtige Feldherren mit treuen Heeren setzten die Regeln der Republik Schritt für Schritt außer Kraft.</button>
+        <button class="antwort">Fremde Völker eroberten Rom und setzten einen Kaiser ein.</button>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen.</p>
+          <p class="nur-falsch">✘ −5 Ansehen.</p>
+          <p>Die Republik wurde nicht von außen zerstört, sondern von innen: durch Männer wie Caesar und Augustus, deren Heere ihnen mehr gehorchten als dem Senat.</p>
+        </div>
+      </div>
+
+      <div class="heute-box">
+        <span class="heute-label">Und heute?</span>
+        Die Römische Republik ging nicht an einem Tag unter, sondern Schritt für Schritt – und am Ende sah sie von außen fast noch aus wie vorher. Deshalb achten Demokratien heute so genau auf ihre Regeln: freie Wahlen, Macht auf Zeit, Gewaltenteilung und eine Armee, die dem Parlament gehorcht. Wenn diese Regeln nach und nach ausgehöhlt werden, ist das ein Warnsignal – damals wie heute.
+      </div>
+
+      <button class="weiter-button gesperrt" onclick="zeigeAuswertung(this)">
+        Zur Auswertung
+      </button>
+
+      <div class="auswertung versteckt" id="auswertung">
+        <div>Dein Ansehen am Ende:</div>
+        <div class="punkte"><span id="end-punkte"></span> <small>von 180</small></div>
+        <div class="rang" id="end-rang"></div>
+        <div class="rang-text" id="end-rang-text"></div>
+
+        <h2>Das hast du gelernt</h2>
+        <ul>
+          <li><strong>Republik:</strong> Staat ohne König – Ämter durch Wahlen und nur auf Zeit.</li>
+          <li><strong>Monarchie:</strong> Herrschaft eines Einzelnen, meist eines Königs; die Macht wird vererbt.</li>
+          <li><strong>Prinzipat:</strong> Alleinherrschaft des Augustus hinter der Fassade der Republik.</li>
+          <li><strong>Kaisertum:</strong> Herrschaft von Kaisern – das Wort kommt von „Caesar".</li>
+          <li><strong>Kaiserkult:</strong> Verehrung des Herrschers wie einen Gott.</li>
+          <li><strong>Brot und Spiele:</strong> Das Volk mit Essen und Unterhaltung zufriedenstellen, damit es nicht nach Politik fragt.</li>
+        </ul>
+
+        <button class="weiter-button" onclick="location.reload()">Noch einmal spielen</button>
       </div>
     </section>
   </main>
@@ -973,6 +1122,50 @@
         e.classList.toggle('versteckt', e.dataset.nurWahl !== wahl);
       });
       fortsetzung.classList.remove('versteckt');
+    }
+
+    // Zeitstrahl: Ereignisse in der richtigen Reihenfolge anklicken.
+    // Richtiger Klick: Ereignis rutscht an seinen Platz. Falscher Klick: −2 Ansehen.
+    let naechsterPlatz = 1;
+    function ordneEreignis(knopf) {
+      if (knopf.classList.contains('platziert')) return;
+      const platz = Number(knopf.dataset.platz);
+      if (platz === naechsterPlatz) {
+        knopf.classList.add('platziert');
+        knopf.style.order = platz;
+        knopf.disabled = true;
+        naechsterPlatz++;
+        if (naechsterPlatz > 5) {
+          const zeitstrahl = document.getElementById('zeitstrahl');
+          zeitstrahl.querySelector('.quiz-feedback').classList.add('aktiv', 'war-richtig');
+          zeitstrahl.classList.add('beantwortet');
+          aendereAnsehen(10);
+          pruefeKapitelFertig(zeitstrahl.closest('.kapitel'));
+        }
+      } else {
+        knopf.classList.remove('fehler');
+        void knopf.offsetWidth;
+        knopf.classList.add('fehler');
+        setTimeout(() => knopf.classList.remove('fehler'), 600);
+        aendereAnsehen(-2);
+      }
+    }
+
+    function zeigeAuswertung(knopf) {
+      knopf.classList.add('versteckt');
+      const raenge = [
+        [165, 'Princeps Senatus', 'Der angesehenste Senator Roms. Dich legt niemand herein – nicht einmal Augustus.'],
+        [130, 'Angesehener Senator', 'Wenn du sprichst, hört der Senat zu.'],
+        [90,  'Hinterbänkler', 'Du sitzt im Senat – aber eher in den hinteren Reihen.'],
+        [-Infinity, 'Lucius\' Sorgenkind', 'Lucius muss dir noch einiges erklären. Spiel doch noch eine Runde!']
+      ];
+      const [, rang, text] = raenge.find(([grenze]) => ansehen >= grenze);
+      document.getElementById('end-punkte').textContent = ansehen;
+      document.getElementById('end-rang').textContent = rang;
+      document.getElementById('end-rang-text').textContent = text;
+      const box = document.getElementById('auswertung');
+      box.classList.remove('versteckt');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function pruefeKapitelFertig(kapitel) {
