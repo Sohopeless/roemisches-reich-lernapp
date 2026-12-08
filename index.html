@@ -95,7 +95,7 @@
     .illustration {
       display: block;
       width: 100%;
-      max-width: 320px;
+      max-width: 560px;
       margin: 0 auto 24px;
       border-radius: 4px;
       overflow: hidden;
@@ -131,53 +131,186 @@
       0%, 100% { transform: scaleY(1); }
       50%      { transform: scaleY(1.012); }
     }
-    .ill-toga-streifen {
-      animation: ill-toga-wehen 5s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: top center;
+    .ill-wolke {
+      animation: ill-wolke-zug 18s ease-in-out infinite alternate;
     }
-    @keyframes ill-toga-wehen {
-      0%, 100% { transform: skewX(0deg); }
-      50%      { transform: skewX(1deg); }
+    .ill-wolke.ill-wolke-2 {
+      animation-duration: 24s;
+      animation-delay: -8s;
+    }
+    @keyframes ill-wolke-zug {
+      from { transform: translateX(-14px); }
+      to   { transform: translateX(14px); }
+    }
+    .ill-fluester {
+      animation: ill-fluester-neigen 3s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    @keyframes ill-fluester-neigen {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(-4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .illustration * { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="scene">
-    <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Ein römischer Senator steht bei Sonnenaufgang vor der Kurie">
+    <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Ein römischer Senator in Toga steht bei Sonnenaufgang auf dem Forum vor der Kurie, im Hintergrund tuscheln zwei andere Senatoren">
       <defs>
         <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#e8b979"/>
-          <stop offset="60%" stop-color="#c97b55"/>
-          <stop offset="100%" stop-color="#8a4a3a"/>
+          <stop offset="0%" stop-color="#f1c98a"/>
+          <stop offset="55%" stop-color="#d98d5f"/>
+          <stop offset="100%" stop-color="#a4593f"/>
+        </linearGradient>
+        <radialGradient id="sonnenschein" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stop-color="#fff3c9" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#fff3c9" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="boden" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9a6e4b"/>
+          <stop offset="100%" stop-color="#5a3b28"/>
+        </linearGradient>
+        <linearGradient id="saeule" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#bfa07a"/>
+          <stop offset="60%" stop-color="#ead6b0"/>
+          <stop offset="100%" stop-color="#f6e6c6"/>
         </linearGradient>
       </defs>
 
-      <rect x="0" y="0" width="400" height="200" fill="url(#himmel)"/>
-      <circle class="ill-sonne" cx="335" cy="55" r="26" fill="#fbe7ad"/>
+      <!-- Himmel, Sonne, Wolken, Vögel -->
+      <rect x="0" y="0" width="400" height="192" fill="url(#himmel)"/>
+      <circle class="ill-sonne" cx="322" cy="60" r="52" fill="url(#sonnenschein)"/>
+      <circle cx="322" cy="60" r="20" fill="#fff0c2"/>
+      <g class="ill-wolke" fill="#f8dcb2" opacity="0.75">
+        <ellipse cx="70" cy="40" rx="28" ry="7"/>
+        <ellipse cx="88" cy="35" rx="16" ry="6"/>
+      </g>
+      <g class="ill-wolke ill-wolke-2" fill="#f8dcb2" opacity="0.6">
+        <ellipse cx="250" cy="28" rx="22" ry="5"/>
+        <ellipse cx="262" cy="24" rx="12" ry="5"/>
+      </g>
+      <path class="ill-vogel" d="M40,90 q6,-8 12,0 q6,-8 12,0" stroke="#4a2c1f" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path class="ill-vogel ill-vogel-2" d="M90,68 q5,-7 10,0 q5,-7 10,0" stroke="#4a2c1f" stroke-width="2" fill="none" stroke-linecap="round"/>
 
-      <path class="ill-vogel" d="M40,90 q6,-8 12,0 q6,-8 12,0" stroke="#3a2419" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path class="ill-vogel ill-vogel-2" d="M90,68 q5,-7 10,0 q5,-7 10,0" stroke="#3a2419" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-      <rect x="0" y="195" width="400" height="65" fill="#5a3b28"/>
-
-      <g fill="#3a2419">
-        <polygon points="110,150 290,150 250,110 150,110"/>
-        <rect x="120" y="150" width="14" height="60"/>
-        <rect x="152" y="150" width="14" height="60"/>
-        <rect x="184" y="150" width="14" height="60"/>
-        <rect x="234" y="150" width="14" height="60"/>
-        <rect x="266" y="150" width="14" height="60"/>
-        <rect x="105" y="208" width="190" height="10"/>
+      <!-- Hügel und Zypressen im Hintergrund -->
+      <path d="M0,172 Q60,146 130,164 T260,158 T400,150 L400,192 L0,192 Z" fill="#a8664a" opacity="0.7"/>
+      <g fill="#4b4a2e">
+        <path d="M18,192 C10,170 13,140 19,118 C25,140 28,170 21,192 Z"/>
+        <path d="M362,192 C354,168 357,136 364,112 C371,136 373,168 366,192 Z"/>
+        <path d="M380,192 C374,174 376,150 381,132 C386,150 388,174 383,192 Z"/>
       </g>
 
+      <!-- Boden: Pflaster des Forums -->
+      <rect x="0" y="190" width="400" height="70" fill="url(#boden)"/>
+      <g stroke="#3a2419" stroke-opacity="0.18" stroke-width="1">
+        <line x1="0" y1="228" x2="400" y2="228"/>
+        <line x1="0" y1="244" x2="400" y2="244"/>
+        <line x1="40" y1="220" x2="20" y2="260"/>
+        <line x1="110" y1="220" x2="96" y2="260"/>
+        <line x1="190" y1="220" x2="190" y2="260"/>
+        <line x1="260" y1="220" x2="274" y2="260"/>
+        <line x1="340" y1="220" x2="362" y2="260"/>
+      </g>
+
+      <!-- Die Kurie (Versammlungsgebäude des Senats) -->
+      <g>
+        <rect x="50" y="214" width="200" height="7" fill="#c9ab82"/>
+        <rect x="58" y="208" width="184" height="7" fill="#d6ba90"/>
+        <rect x="66" y="202" width="168" height="7" fill="#e2c89f"/>
+        <rect x="74" y="110" width="152" height="92" fill="#a9764f"/>
+        <rect x="138" y="146" width="24" height="56" fill="#3a2419"/>
+        <rect x="140" y="148" width="9" height="54" fill="#7a5a32"/>
+        <rect x="151" y="148" width="9" height="54" fill="#6b4e2b"/>
+        <g fill="url(#saeule)">
+          <rect x="80" y="114" width="10" height="88"/>
+          <rect x="104" y="114" width="10" height="88"/>
+          <rect x="124" y="114" width="10" height="88"/>
+          <rect x="166" y="114" width="10" height="88"/>
+          <rect x="186" y="114" width="10" height="88"/>
+          <rect x="210" y="114" width="10" height="88"/>
+        </g>
+        <g fill="#ecd9b4">
+          <rect x="77" y="110" width="16" height="5"/>
+          <rect x="101" y="110" width="16" height="5"/>
+          <rect x="121" y="110" width="16" height="5"/>
+          <rect x="163" y="110" width="16" height="5"/>
+          <rect x="183" y="110" width="16" height="5"/>
+          <rect x="207" y="110" width="16" height="5"/>
+          <rect x="77" y="198" width="16" height="4"/>
+          <rect x="101" y="198" width="16" height="4"/>
+          <rect x="121" y="198" width="16" height="4"/>
+          <rect x="163" y="198" width="16" height="4"/>
+          <rect x="183" y="198" width="16" height="4"/>
+          <rect x="207" y="198" width="16" height="4"/>
+        </g>
+        <rect x="70" y="98" width="160" height="12" fill="#e2c89f"/>
+        <text x="150" y="107.5" text-anchor="middle" font-family="Georgia, serif" font-size="8" letter-spacing="3" fill="#6b4630">SENATVS</text>
+        <rect x="64" y="93" width="172" height="5" fill="#f1dfbb"/>
+        <polygon points="64,93 236,93 150,60" fill="#f1dfbb"/>
+        <polygon points="80,89 220,89 150,66" fill="#c9a77c"/>
+      </g>
+
+      <!-- Zwei tuschelnde Senatoren im Hintergrund -->
+      <g>
+        <ellipse cx="38" cy="226" rx="20" ry="3" fill="#000" opacity="0.18"/>
+        <g class="ill-fluester">
+          <path d="M24,226 C22,214 23,204 27,198 L33,198 C36,204 37,214 35,226 Z" fill="#eadfca"/>
+          <path d="M27,200 L31,226 L28,226 Z" fill="#7a2e2e" opacity="0.8"/>
+          <circle cx="30" cy="193" r="5" fill="#c98f5e"/>
+          <path d="M25,192 C25,187 35,187 35,192 C32,189 28,189 25,192 Z" fill="#8a7a6a"/>
+        </g>
+        <path d="M41,226 C39,214 40,204 44,198 L50,198 C53,204 54,214 52,226 Z" fill="#e2d6bf"/>
+        <path d="M47,200 L49,226 L46,226 Z" fill="#7a2e2e" opacity="0.8"/>
+        <circle cx="47" cy="193" r="5" fill="#b98352"/>
+        <path d="M42,192 C42,187 52,187 52,192 C49,189 45,189 42,192 Z" fill="#2b1d14"/>
+      </g>
+
+      <!-- Der Spieler: ein Senator in Toga -->
+      <ellipse cx="300" cy="254" rx="36" ry="5" fill="#000" opacity="0.25"/>
       <g class="ill-figur">
-        <path d="M178,150 C170,180 168,220 172,258 L228,258 C232,220 230,180 222,150 C210,160 190,160 178,150 Z" fill="#f4e9d8"/>
-        <path class="ill-toga-streifen" d="M196,150 C193,185 192,222 194,258 L204,258 C203,222 202,185 200,150 Z" fill="#7a2e2e"/>
-        <path d="M222,160 C232,168 238,180 236,192 L224,196 C224,182 220,170 214,160 Z" fill="#f4e9d8"/>
-        <rect x="228" y="186" width="20" height="7" rx="3" fill="#e8d9bd" stroke="#3a2419" stroke-width="1"/>
-        <circle cx="200" cy="132" r="18" fill="#d9a06b"/>
-        <path d="M182,128 C182,114 194,106 200,106 C206,106 218,114 218,128 C212,120 188,120 182,128 Z" fill="#2b1d14"/>
+        <ellipse cx="290" cy="251" rx="8" ry="4" fill="#6b2626"/>
+        <ellipse cx="311" cy="251" rx="8" ry="4" fill="#6b2626"/>
+        <!-- Tunika mit breitem Purpurstreifen (latus clavus) -->
+        <path d="M278,156 C272,188 272,222 276,250 L324,250 C328,222 328,188 322,156 Z" fill="#efe3cc"/>
+        <rect x="287" y="156" width="6" height="40" fill="#7a2e2e"/>
+        <!-- Toga, über die linke Schulter geworfen -->
+        <path d="M320,152 C334,172 336,212 331,250 L272,250 C268,228 271,206 279,192 C294,204 310,186 320,152 Z" fill="#f8f1e2"/>
+        <path d="M279,192 C294,204 310,186 320,152" stroke="#d8c7a6" stroke-width="2" fill="none"/>
+        <g stroke="#d8c7a6" stroke-width="1.5" fill="none" stroke-linecap="round">
+          <path d="M290,206 C292,222 290,238 288,249"/>
+          <path d="M304,200 C308,220 308,236 306,249"/>
+          <path d="M318,180 C324,204 324,228 320,249"/>
+        </g>
+        <path d="M272,250 C268,228 271,206 279,192 L286,200 C280,214 280,234 282,250 Z" fill="#000" opacity="0.06"/>
+        <!-- Rechter Arm mit Schriftrolle -->
+        <path d="M280,158 C272,168 268,182 268,194 L277,196 C277,184 280,172 286,164 Z" fill="#efe3cc"/>
+        <circle cx="272" cy="198" r="5" fill="#d9a06b"/>
+        <g transform="rotate(-20 266 200)">
+          <rect x="254" y="196" width="22" height="8" rx="2" fill="#f1e2bf" stroke="#6b4630" stroke-width="1"/>
+          <rect x="252" y="195" width="3" height="10" rx="1" fill="#8a5a3a"/>
+          <rect x="275" y="195" width="3" height="10" rx="1" fill="#8a5a3a"/>
+        </g>
+        <!-- Linke Hand schaut aus der Toga -->
+        <circle cx="328" cy="204" r="4.5" fill="#d9a06b"/>
+        <!-- Hals und Kopf -->
+        <rect x="294" y="138" width="12" height="16" fill="#cf9461"/>
+        <ellipse cx="286" cy="127" rx="3" ry="5" fill="#cf9461"/>
+        <ellipse cx="314" cy="127" rx="3" ry="5" fill="#cf9461"/>
+        <ellipse cx="300" cy="126" rx="14" ry="16" fill="#d9a06b"/>
+        <path d="M286,122 C285,108 294,102 300,102 C307,102 316,108 314,122 C311,114 304,112 300,112 C295,112 289,115 286,122 Z" fill="#3e2c20"/>
+        <path d="M286,122 C286,118 287,116 288,114 L289,121 Z" fill="#9a8a7a"/>
+        <path d="M314,122 C314,118 313,116 312,114 L311,121 Z" fill="#9a8a7a"/>
+        <g stroke="#3e2c20" stroke-width="1.3" stroke-linecap="round" fill="none">
+          <path d="M291,120 L297,119"/>
+          <path d="M302,119 L308,120"/>
+        </g>
+        <circle cx="294" cy="124" r="1.6" fill="#2b1d14"/>
+        <circle cx="304" cy="124" r="1.6" fill="#2b1d14"/>
+        <path d="M299,126 L297,132 L300,133" stroke="#a86f45" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <path d="M295,136 C298,137 302,137 305,136" stroke="#8a4a3a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
       </g>
     </svg>
 
