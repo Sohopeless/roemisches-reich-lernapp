@@ -4,9 +4,134 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vom Bürger Roms: Republik zum Prinzipat</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #2b1d14;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: #2b1d14;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+      box-sizing: border-box;
+    }
+    .scene {
+      background: #f4e9d8;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px 40px;
+      border-radius: 6px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    }
+    h1 {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      color: #7a2e2e;
+      margin-bottom: 4px;
+    }
+    .datum {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 28px;
+      color: #4a3a28;
+    }
+    p {
+      line-height: 1.6;
+      font-size: 1.05rem;
+      margin: 0 0 18px;
+    }
+    .zitat {
+      font-style: italic;
+      margin: 24px 0;
+      padding-left: 16px;
+      border-left: 3px solid #7a2e2e;
+    }
+    .begriff {
+      color: #7a2e2e;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 2px dotted #7a2e2e;
+    }
+    .erklaerbox {
+      display: none;
+      background: #e8d9bd;
+      border: 1px solid #7a2e2e;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: -4px 0 18px;
+      font-size: 0.95rem;
+    }
+    .erklaerbox.aktiv {
+      display: block;
+    }
+    .weiter-button {
+      display: block;
+      margin: 28px auto 0;
+      padding: 12px 28px;
+      background: #7a2e2e;
+      color: #f4e9d8;
+      border: none;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .weiter-button:hover {
+      background: #612424;
+    }
+    .hinweis {
+      display: none;
+      text-align: center;
+      margin-top: 18px;
+      font-style: italic;
+      color: #4a3a28;
+    }
+    .hinweis.aktiv {
+      display: block;
+    }
+  </style>
 </head>
 <body>
-  <h1>Vom Bürger Roms: Republik zum Prinzipat</h1>
-  <p>Hier entsteht die Mini-Lernapp. Noch im Aufbau.</p>
+  <main class="scene">
+    <h1>Kapitel 1 &middot; Ein Senator Roms</h1>
+    <p class="datum">Rom, 60 v. Chr.</p>
+
+    <p>
+      Du bist Senator der Römischen
+      <span class="begriff" onclick="document.getElementById('begriff-republik').classList.toggle('aktiv')">Republik</span>
+      – einer von rund 600 Männern, die über das Schicksal Roms entscheiden.
+    </p>
+    <div class="erklaerbox" id="begriff-republik">
+      <strong>Republik:</strong> eine Staatsform ohne Alleinherrscher. Niemand soll auf Dauer allein die Macht haben – stattdessen gibt es gewählte Ämter mit begrenzter Amtszeit und mehrere Institutionen, die sich gegenseitig kontrollieren. Auch viele Staaten heute, zum Beispiel Deutschland, sind in diesem Sinn Republiken: Macht wird gewählt und ist zeitlich begrenzt.
+    </div>
+
+    <p>
+      Seit fast 450 Jahren hat kein König mehr über diese Stadt geherrscht. Die Römer sind stolz darauf: Niemand soll allein die Macht haben. Stattdessen gibt es gewählte Ämter, feste Amtszeiten und einen Senat, der gemeinsam berät.
+    </p>
+
+    <p>
+      Heute Morgen gehst du wie jeden Tag über das Forum Romanum zur Kurie, dem Versammlungsgebäude des Senats. Händler rufen ihre Waren aus, irgendwo streiten sich zwei Bürger über die letzte Wahl, ein Bettler murmelt etwas über „die, die sich für Könige halten". Du achtest kaum darauf – das Forum ist immer laut.
+    </p>
+
+    <p>
+      Doch heute steht eine wichtige Abstimmung an. Und während du die Stufen zur Kurie hinaufsteigst, hörst du einen anderen Senator leise zu seinem Begleiter sagen:
+    </p>
+
+    <p class="zitat">
+      „Irgendwann wird einer von denen genug Macht haben, um alle anderen zu übergehen. Frag sich nur, wann."
+    </p>
+
+    <p>
+      Du schüttelst den Gedanken ab. Rom ist eine Republik. So etwas passiert hier nicht.
+    </p>
+
+    <button class="weiter-button" onclick="document.getElementById('hinweis-weiter').classList.add('aktiv')">
+      Du betrittst die Kurie
+    </button>
+    <p class="hinweis" id="hinweis-weiter">Kapitel 2 folgt in Kürze …</p>
+  </main>
 </body>
 </html>
