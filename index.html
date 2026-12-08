@@ -525,17 +525,14 @@
       <p class="datum">Rom, 60 v. Chr. – derselbe Morgen</p>
 
       <div class="infobox">
-        <strong>Dein Ansehen:</strong> Im Senat zählt vor allem eines – wie sehr die anderen dich respektieren. Die Römer nannten das <em>dignitas</em>. Du startest mit <strong>50 Punkten</strong>. Kluge Antworten bringen dir Ansehen, Fehler kosten welches. Deinen Stand siehst du oben rechts.
+        <strong>Dein Ansehen</strong> (lateinisch <em>dignitas</em>): Du startest mit <strong>50 Punkten</strong>. Richtige Antworten bringen +10, Fehler kosten 5. Deinen Stand siehst du oben rechts.
       </div>
 
       <p>
-        Drinnen ist es kühl und voll. Hunderte Senatoren in weißen Togen sitzen dicht gedrängt auf Holzbänken. Vorne leitet einer der beiden Konsuln die Sitzung.
+        Die Kurie ist voll: Hunderte Senatoren in weißen Togen sitzen auf Holzbänken. Neben dich setzt sich Lucius, ein junger, nervöser Senator. „Wer hat hier eigentlich was zu sagen?", flüstert er.
       </p>
       <p>
-        Neben dich setzt sich Lucius, ein junger Senator, gerade erst aufgenommen und sichtlich nervös. „Ehrlich gesagt", flüstert er, „verstehe ich noch nicht ganz, wer hier eigentlich was zu sagen hat."
-      </p>
-      <p>
-        Du malst ihm mit dem Finger drei Kästchen auf die Bank. <em>(Klicke auf die Kästchen.)</em>
+        Du malst ihm drei Kästchen auf die Bank. <em>(Klicke auf die Kästchen.)</em>
       </p>
 
       <div class="schaubild">
@@ -548,9 +545,9 @@
       <div class="info-ausgabe" id="info-ausgabe"><em>Klicke auf ein Kästchen, um mehr zu erfahren.</em></div>
 
       <p>
-        „Und warum ist das alles so kompliziert?", fragt Lucius. Weil die Römer schlechte Erfahrungen gemacht haben: Früher herrschten in Rom Könige – eine
+        „Warum so kompliziert?", fragt Lucius. Weil Rom früher von Königen regiert wurde – eine
         <span class="begriff" onclick="document.getElementById('begriff-monarchie').classList.toggle('aktiv')">Monarchie</span>.
-        Der letzte König, Tarquinius „der Hochmütige", regierte so grausam, dass die Römer ihn der Überlieferung nach um 509 v. Chr. verjagten. Seitdem gilt: Nie wieder soll einer allein herrschen.
+        Den letzten, grausamen König verjagten die Römer der Überlieferung nach um 509 v. Chr. Seitdem gilt: Nie wieder soll einer allein herrschen.
       </p>
       <div class="erklaerbox" id="begriff-monarchie">
         <strong>Monarchie</strong> (griechisch: „Alleinherrschaft"): Ein Einzelner, meist ein König, herrscht auf Lebenszeit, und die Macht wird in der Familie vererbt.
@@ -558,7 +555,7 @@
 
       <div class="heute-box">
         <span class="heute-label">Und heute?</span>
-        Könige gibt es immer noch, zum Beispiel in Großbritannien oder Schweden. Sie haben aber kaum noch politische Macht – regiert wird dort von gewählten Politikern. Man spricht von einer <em>parlamentarischen Monarchie</em>.
+        Könige gibt es noch, etwa in Großbritannien oder Schweden – aber sie haben kaum politische Macht. Regiert wird dort von gewählten Politikern.
       </div>
 
       <div class="quiz">
@@ -575,17 +572,14 @@
 
       <div class="heute-box">
         <span class="heute-label">Und heute?</span>
-        Auch heute gibt es Macht nur auf Zeit: Der Bundestag wird alle vier Jahre neu gewählt. Und in den USA darf ein Präsident höchstens zweimal gewählt werden – ganz ähnlich wie bei den römischen Konsuln soll niemand zu lange an der Macht bleiben.
+        Auch heute gibt es Macht nur auf Zeit: Der Bundestag wird alle vier Jahre neu gewählt, und ein US-Präsident darf höchstens zweimal gewählt werden.
       </div>
 
       <p>
-        Dann wird es ernst. Es geht um Gaius Julius Caesar, einen ehrgeizigen Feldherrn, der gerade siegreich aus Spanien zurückgekehrt ist. Er will zwei Dinge auf einmal: einen <strong>Triumphzug</strong> durch Rom feiern <em>und</em> sich zum <strong>Konsul</strong> wählen lassen.
-      </p>
-      <p>
-        Das Problem: Wer auf seinen Triumphzug wartet, darf die Stadt vorher nicht betreten. Wer Konsul werden will, muss sich aber persönlich in Rom zur Wahl melden. Caesar bittet den Senat um eine Ausnahme.
+        Dann wird es ernst: Gaius Julius Caesar, ein ehrgeiziger Feldherr, will einen <strong>Triumphzug</strong> durch Rom feiern <em>und</em> <strong>Konsul</strong> werden. Doch wer auf seinen Triumph wartet, darf die Stadt nicht betreten – und Bewerber für das Konsulat müssen sich persönlich in Rom melden. Caesar bittet um eine Ausnahme.
       </p>
 
-      <div class="entscheidung" id="entscheidung-caesar">
+      <div class="entscheidung" id="entscheidung-caesar" data-fortsetzung="fortsetzung-caesar">
         <p class="quiz-frage">Wie willst du abstimmen?</p>
         <button class="antwort" onclick="entscheide(this, 'für')">Für die Ausnahme – Caesar hat Rom gut gedient.</button>
         <button class="antwort" onclick="entscheide(this, 'gegen')">Gegen die Ausnahme – Regeln gelten für alle.</button>
@@ -593,10 +587,7 @@
 
       <div class="versteckt" id="fortsetzung-caesar">
         <p>
-          Du willst gerade <span id="wahl-text"></span> die Ausnahme stimmen – da erhebt sich Marcus Porcius Cato, ein strenger Senator, der Caesar nicht ausstehen kann. Er beginnt zu reden. Und redet. Und redet.
-        </p>
-        <p>
-          Cato weiß genau: Eine Senatssitzung muss bei Sonnenuntergang enden. Also spricht er einfach so lange, bis es dunkel wird. Zur Abstimmung kommt es nie.
+          Du willst gerade <span data-wahl-text></span> die Ausnahme stimmen – da steht Cato auf, ein strenger Gegner Caesars. Er redet. Und redet. Eine Sitzung muss bei Sonnenuntergang enden, also spricht er einfach, bis es dunkel ist. Abgestimmt wird nie.
         </p>
 
         <div class="heute-box">
@@ -629,25 +620,139 @@
           <div class="quiz-feedback">
             <p class="nur-richtig">✔ +10 Ansehen. Du würdest auch im Bundestag eine gute Figur machen.</p>
             <p class="nur-falsch">✘ −5 Ansehen. Hmm – in 2000 Jahren hat sich doch einiges verändert.</p>
-            <p>Gemeinsam ist die Idee: Macht gibt es nur auf Zeit und durch Wahlen. Aber vieles ist heute anders: In Rom durften nur männliche Bürger wählen. In Deutschland dürfen alle Staatsbürgerinnen und Staatsbürger ab 18 wählen – Frauen seit 1918.</p>
+            <p>Gemeinsam ist die Idee: Macht nur auf Zeit und durch Wahlen. Aber in Rom durften nur männliche Bürger wählen – bei uns alle Staatsbürgerinnen und Staatsbürger ab 18, Frauen seit 1918.</p>
           </div>
         </div>
 
         <p>
-          Am nächsten Tag hörst du die Nachricht: Caesar verzichtet auf seinen Triumphzug. Er kommt in die Stadt, um sich zur Wahl zu stellen. Konsul zu werden ist ihm wichtiger als jede Parade.
-        </p>
-        <p>
-          Und auf dem Forum geht ein Gerücht um: Caesar soll sich heimlich mit den zwei mächtigsten Männern Roms verbündet haben – mit <strong>Pompeius</strong>, dem berühmtesten Feldherrn, und mit <strong>Crassus</strong>, dem reichsten Mann der Stadt. Drei Männer, die zusammen vielleicht mehr Macht haben als der ganze Senat.
+          Am nächsten Tag verzichtet Caesar auf seinen Triumphzug, um Konsul zu werden. Und auf dem Forum geht ein Gerücht um: Er soll sich heimlich mit <strong>Pompeius</strong>, dem berühmtesten Feldherrn, und <strong>Crassus</strong>, dem reichsten Mann Roms, verbündet haben. Drei Männer – zusammen vielleicht mächtiger als der ganze Senat.
         </p>
         <p>
           Lucius sieht dich an. „Das ist doch nicht verboten … oder?"<br>
           Du antwortest nicht.
         </p>
 
-        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-3').classList.add('aktiv')">
+        <button class="weiter-button gesperrt" onclick="zeigeKapitel(3)">
           Weiter zu Kapitel 3
         </button>
-        <p class="hinweis" id="hinweis-kapitel-3">Kapitel 3 folgt in Kürze …</p>
+      </div>
+    </section>
+
+    <!-- ================= KAPITEL 3 ================= -->
+    <section class="kapitel" id="kapitel-3">
+      <h1>Kapitel 3 &middot; Der Würfel ist gefallen</h1>
+      <p class="datum">Rom, 49 v. Chr. – elf Jahre später</p>
+
+      <p>
+        Das Gerücht war wahr. Mit Hilfe von Pompeius und Crassus wurde Caesar Konsul. Danach eroberte er in acht Jahren Krieg Gallien, das heutige Frankreich. Jetzt ist er steinreich und hat ein Heer, das <em>ihm</em> treu ist – nicht dem Senat.
+      </p>
+      <p>
+        Crassus ist inzwischen tot, Pompeius hält zum Senat. Der Senat befiehlt Caesar, sein Heer abzugeben. Doch ohne Armee würden ihn seine Feinde sofort vor Gericht bringen.
+      </p>
+
+      <div class="heute-box">
+        <span class="heute-label">Und heute?</span>
+        Damit keine Armee einem einzelnen Mann gehorcht, ist die Bundeswehr eine „Parlamentsarmee": Für bewaffnete Einsätze im Ausland braucht die Regierung grundsätzlich die Zustimmung des Bundestags.
+      </div>
+
+      <p>
+        Im Januar steht Caesar mit seinen Soldaten am <strong>Rubikon</strong>, einem Grenzfluss im Norden Italiens. <em>„Der Würfel ist gefallen"</em>, soll er gesagt haben – und er überschreitet den Fluss.
+      </p>
+
+      <div class="quiz">
+        <p class="quiz-frage">Warum war es so ungeheuerlich, dass Caesar den Rubikon überschritt?</p>
+        <button class="antwort">Der Fluss war die Grenze zu einem feindlichen Land.</button>
+        <button class="antwort" data-richtig="ja">Kein Feldherr durfte mit seinem Heer nach Italien hinein – das war ein Angriff auf die Republik.</button>
+        <button class="antwort">Der Fluss galt als heilig und durfte nie überquert werden.</button>
+        <div class="quiz-feedback">
+          <p class="nur-richtig">✔ +10 Ansehen. Du hast sofort verstanden, was das bedeutet: Krieg.</p>
+          <p class="nur-falsch">✘ −5 Ansehen. Lucius sieht dich verwirrt an. „Das ist doch nicht der Punkt!"</p>
+          <p>Der Rubikon trennte Caesars Provinz von Italien. Wer sein Heer hinüberführte, erklärte dem eigenen Staat den Krieg. Es begann ein Bürgerkrieg.</p>
+        </div>
+      </div>
+
+      <div class="heute-box">
+        <span class="heute-label">Und heute?</span>
+        „Den Rubikon überschreiten" sagt man bis heute, wenn jemand eine Entscheidung trifft, die man nicht mehr rückgängig machen kann.
+      </div>
+
+      <p>
+        In Rom bricht Panik aus. Pompeius und viele Senatoren fliehen nach Griechenland. Lucius packt schon. „Kommst du mit?"
+      </p>
+
+      <div class="entscheidung" data-fortsetzung="fortsetzung-buergerkrieg">
+        <p class="quiz-frage">Was tust du?</p>
+        <button class="antwort" onclick="entscheide(this, 'fliehen')">Mit Pompeius fliehen – für den Senat und die Republik.</button>
+        <button class="antwort" onclick="entscheide(this, 'bleiben')">In Rom bleiben und abwarten.</button>
+      </div>
+
+      <div class="versteckt" id="fortsetzung-buergerkrieg">
+        <p data-nur-wahl="fliehen">
+          Ihr flieht nach Griechenland – doch Caesar folgt und besiegt Pompeius. Der flieht nach Ägypten und wird dort ermordet. Dich aber begnadigt Caesar: Er verzeiht vielen seiner Gegner. Du darfst zurück nach Rom.
+        </p>
+        <p data-nur-wahl="bleiben">
+          Du bleibst. Caesar lässt dich in Ruhe – er verzeiht vielen seiner Gegner. Pompeius verliert den Krieg in Griechenland, flieht nach Ägypten und wird dort ermordet. Lucius kommt später kleinlaut zurück.
+        </p>
+
+        <p class="datum" style="margin-top: 28px;">Rom, 44 v. Chr.</p>
+        <p>
+          Caesar hat gesiegt und sammelt Ämter wie andere Leute Münzen. Zuletzt wird er
+          <span class="begriff" onclick="document.getElementById('begriff-diktator').classList.toggle('aktiv')">Diktator</span>
+          auf Lebenszeit. Sein Gesicht prangt auf Münzen – das hat sich noch kein lebender Römer getraut.
+        </p>
+        <div class="erklaerbox" id="begriff-diktator">
+          <strong>Diktator:</strong> In der Republik ein Amt für Notfälle. In großer Gefahr, zum Beispiel im Krieg, durfte ein einzelner Mann allein bestimmen – aber höchstens sechs Monate lang. Danach musste er die Macht wieder abgeben.
+        </div>
+        <p>
+          Lucius flüstert: „Das ist doch ein König. Nur ohne den Namen."
+        </p>
+
+        <div class="quiz">
+          <p class="quiz-frage">Warum war „Diktator auf Lebenszeit" ein Angriff auf die Republik?</p>
+          <button class="antwort">Weil ein Diktator nur im Krieg regieren durfte und gerade Frieden war.</button>
+          <button class="antwort">Weil nur der Senat einen Diktator ernennen durfte.</button>
+          <button class="antwort" data-richtig="ja">Weil die Macht nicht mehr begrenzt war – ein Mann herrschte allein und ohne Ende.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Genau das denken viele im Senat – aber kaum jemand traut sich, es laut zu sagen.</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Lucius schüttelt den Kopf. „Denk an die Konsuln …"</p>
+            <p>Die Republik beruhte darauf, dass Macht immer begrenzt war: auf kurze Zeit und auf mehrere Personen. Ein Diktator auf Lebenszeit hob beides auf. Damit war Caesar praktisch ein Alleinherrscher.</p>
+          </div>
+        </div>
+
+        <div class="heute-box">
+          <span class="heute-label">Und heute?</span>
+          1933 machte sich in Deutschland Adolf Hitler mit Notverordnungen und dem Ermächtigungsgesetz zum Alleinherrscher – auch hier wurde aus einer „Notlösung" eine Dauerherrschaft. Deshalb dürfen Menschenwürde und Demokratie im Grundgesetz nicht einmal mit großer Mehrheit abgeschafft werden.
+        </div>
+
+        <p class="datum" style="margin-top: 28px;">15. März 44 v. Chr. – die Iden des März</p>
+        <p>
+          Eine Senatssitzung. Plötzlich umringen Senatoren um Brutus und Cassius Caesar – Dolche blitzen. Augenblicke später ist Caesar tot. Die Täter rufen, Rom sei nun wieder frei.
+        </p>
+
+        <div class="quiz">
+          <p class="quiz-frage">Warum haben die Senatoren Caesar getötet?</p>
+          <button class="antwort">Weil sie selbst Kaiser werden wollten.</button>
+          <button class="antwort" data-richtig="ja">Weil sie glaubten, nur so die Republik retten zu können.</button>
+          <button class="antwort">Weil Caesar den Krieg in Gallien verloren hatte.</button>
+          <div class="quiz-feedback">
+            <p class="nur-richtig">✔ +10 Ansehen. Du verstehst die Verschwörer – auch wenn du nicht weißt, ob sie recht haben.</p>
+            <p class="nur-falsch">✘ −5 Ansehen. Lucius sieht dich ungläubig an. „Hast du nicht gehört, was sie rufen?"</p>
+            <p>Brutus, Cassius und ihre Mitverschwörer sahen in Caesar einen neuen König. Sie wollten die alte Republik mit Senat, Konsuln und Wahlen wiederherstellen.</p>
+          </div>
+        </div>
+
+        <p>
+          Doch das Volk liebte Caesar. Es gibt Aufstände, die Verschwörer müssen fliehen. Und in seinem Testament hat Caesar seinen Großneffen als Sohn adoptiert und zum Haupterben gemacht: <strong>Octavian</strong>, gerade 18 Jahre alt.
+        </p>
+        <p>
+          Lucius lacht. „Ein Junge von 18? Der ist doch keine Gefahr."<br>
+          Er wird sich irren.
+        </p>
+
+        <button class="weiter-button gesperrt" onclick="document.getElementById('hinweis-kapitel-4').classList.add('aktiv')">
+          Weiter zu Kapitel 4
+        </button>
+        <p class="hinweis" id="hinweis-kapitel-4">Kapitel 4 folgt in Kürze …</p>
       </div>
     </section>
   </main>
@@ -688,12 +793,18 @@
       document.getElementById('info-ausgabe').innerHTML = infoTexte[schluessel];
     }
 
+    // Entscheidungen ohne richtig/falsch: zeigen die passende Fortsetzung.
+    // [data-wahl-text] bekommt den Wahltext, [data-nur-wahl="x"] erscheint nur bei Wahl x.
     function entscheide(knopf, wahl) {
-      const box = document.getElementById('entscheidung-caesar');
+      const box = knopf.closest('.entscheidung');
       box.querySelectorAll('.antwort').forEach(b => b.disabled = true);
       knopf.classList.add('gewaehlt');
-      document.getElementById('wahl-text').textContent = wahl;
-      document.getElementById('fortsetzung-caesar').classList.remove('versteckt');
+      const fortsetzung = document.getElementById(box.dataset.fortsetzung);
+      fortsetzung.querySelectorAll('[data-wahl-text]').forEach(e => e.textContent = wahl);
+      fortsetzung.querySelectorAll('[data-nur-wahl]').forEach(e => {
+        e.classList.toggle('versteckt', e.dataset.nurWahl !== wahl);
+      });
+      fortsetzung.classList.remove('versteckt');
     }
 
     function pruefeKapitelFertig(kapitel) {
