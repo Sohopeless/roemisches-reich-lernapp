@@ -151,6 +151,63 @@
       0%, 100% { transform: rotate(0deg); }
       50%      { transform: rotate(-4deg); }
     }
+    /* Kapitel 2: Kurie */
+    .ill-licht { animation: ill-licht 5s ease-in-out infinite; }
+    @keyframes ill-licht { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.26; } }
+    .ill-redner {
+      animation: ill-redner 1.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: 100% 100%;
+    }
+    @keyframes ill-redner { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
+    .ill-punkt { animation: ill-punkt 1.5s ease-in-out infinite; }
+    .ill-punkt-2 { animation-delay: 0.25s; }
+    .ill-punkt-3 { animation-delay: 0.5s; }
+    @keyframes ill-punkt { 0%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+    .ill-zzz { animation: ill-zzz 3s ease-out infinite; }
+    .ill-zzz-2 { animation-delay: -1.5s; }
+    @keyframes ill-zzz {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translate(8px, -18px); opacity: 0; }
+    }
+
+    /* Kapitel 3: Rubikon */
+    .ill-fluss { animation: ill-fluss 3s linear infinite; }
+    .ill-fluss-2 { animation-duration: 4s; }
+    @keyframes ill-fluss { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -40; } }
+    .ill-fahne {
+      animation: ill-fahne 2.5s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: 50% 0%;
+    }
+    @keyframes ill-fahne { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(6deg); } }
+    .ill-wuerfel {
+      animation: ill-wuerfel 5s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes ill-wuerfel { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+    /* Kapitel 4: Augustus */
+    .ill-strahlen {
+      animation: ill-strahlen 60s linear infinite;
+      transform-box: view-box;
+      transform-origin: 200px 80px;
+    }
+    @keyframes ill-strahlen { to { transform: rotate(360deg); } }
+    .ill-rauch { animation: ill-rauch 4s ease-out infinite; }
+    .ill-rauch-2 { animation-delay: -2s; }
+    @keyframes ill-rauch {
+      0%   { transform: translate(0, 0); opacity: 0; }
+      20%  { opacity: 0.7; }
+      100% { transform: translate(-6px, -30px); opacity: 0; }
+    }
+
+    /* Kapitel 5: Abend */
+    .ill-stern { animation: ill-stern 3s ease-in-out infinite; }
+    @keyframes ill-stern { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
     @media (prefers-reduced-motion: reduce) {
       .illustration * { animation: none !important; }
     }
@@ -608,6 +665,142 @@
 
     <!-- ================= KAPITEL 2 ================= -->
     <section class="kapitel" id="kapitel-2">
+      <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: In der Kurie hält Cato mit erhobenem Arm eine endlose Rede. Abendlicht fällt durch die Fenster, Senatoren sitzen auf den Bänken, Lucius ist eingeschlafen.">
+        <defs>
+          <linearGradient id="k2-wand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#caa57a"/>
+            <stop offset="100%" stop-color="#9c6c48"/>
+          </linearGradient>
+          <linearGradient id="k2-fenster" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6d28f"/>
+            <stop offset="100%" stop-color="#d9845a"/>
+          </linearGradient>
+          <g id="k2-senator">
+            <path d="M-7,0 C-8,-10 -6,-17 0,-17 C6,-17 8,-10 7,0 Z" fill="#efe5d2"/>
+            <circle cy="-21" r="4.5" fill="#cf9461"/>
+            <path d="M-4.5,-22 C-4.5,-27 4.5,-27 4.5,-22 C2,-24.5 -2,-24.5 -4.5,-22 Z" fill="#4a3a2a"/>
+          </g>
+        </defs>
+
+        <!-- Wand, Fenster, Lichtstrahlen -->
+        <rect x="0" y="0" width="400" height="260" fill="url(#k2-wand)"/>
+        <g fill="#b88a5f" opacity="0.5">
+          <rect x="40" y="0" width="10" height="205"/>
+          <rect x="145" y="0" width="10" height="205"/>
+          <rect x="245" y="0" width="10" height="205"/>
+          <rect x="350" y="0" width="10" height="205"/>
+        </g>
+        <g stroke="#7a5236" stroke-width="3">
+          <path d="M70,100 L70,45 A20,20 0 0 1 110,45 L110,100 Z" fill="url(#k2-fenster)"/>
+          <path d="M180,100 L180,45 A20,20 0 0 1 220,45 L220,100 Z" fill="url(#k2-fenster)"/>
+          <path d="M290,100 L290,45 A20,20 0 0 1 330,45 L330,100 Z" fill="url(#k2-fenster)"/>
+          <line x1="90" y1="26" x2="90" y2="100"/>
+          <line x1="200" y1="26" x2="200" y2="100"/>
+          <line x1="310" y1="26" x2="310" y2="100"/>
+        </g>
+        <g class="ill-licht" fill="#fff1c4">
+          <polygon points="70,60 110,60 175,230 125,230"/>
+          <polygon points="180,60 220,60 285,230 235,230"/>
+          <polygon points="290,60 330,60 395,230 345,230"/>
+        </g>
+
+        <!-- Marmorboden -->
+        <rect x="0" y="205" width="400" height="55" fill="#d9c09a"/>
+        <g fill="#b9946a" opacity="0.5">
+          <polygon points="20,220 34,232 20,244 6,232"/>
+          <polygon points="60,220 74,232 60,244 46,232"/>
+          <polygon points="100,220 114,232 100,244 86,232"/>
+          <polygon points="140,220 154,232 140,244 126,232"/>
+          <polygon points="180,220 194,232 180,244 166,232"/>
+          <polygon points="220,220 234,232 220,244 206,232"/>
+          <polygon points="260,220 274,232 260,244 246,232"/>
+          <polygon points="300,220 314,232 300,244 286,232"/>
+          <polygon points="340,220 354,232 340,244 326,232"/>
+          <polygon points="380,220 394,232 380,244 366,232"/>
+        </g>
+
+        <!-- Bänke links -->
+        <rect x="0" y="128" width="130" height="8" fill="#6b4630"/>
+        <rect x="0" y="136" width="130" height="16" fill="#5a3b28"/>
+        <use href="#k2-senator" x="12" y="128"/><use href="#k2-senator" x="34" y="128"/><use href="#k2-senator" x="56" y="128"/><use href="#k2-senator" x="78" y="128"/><use href="#k2-senator" x="100" y="128"/>
+        <rect x="0" y="152" width="140" height="8" fill="#6b4630"/>
+        <rect x="0" y="160" width="140" height="16" fill="#5a3b28"/>
+        <use href="#k2-senator" x="14" y="152"/><use href="#k2-senator" x="36" y="152"/><use href="#k2-senator" x="58" y="152"/><use href="#k2-senator" x="80" y="152"/><use href="#k2-senator" x="102" y="152"/><use href="#k2-senator" x="124" y="152"/>
+        <rect x="0" y="176" width="150" height="8" fill="#6b4630"/>
+        <rect x="0" y="184" width="150" height="21" fill="#5a3b28"/>
+        <use href="#k2-senator" x="16" y="176"/><use href="#k2-senator" x="38" y="176"/><use href="#k2-senator" x="60" y="176"/><use href="#k2-senator" x="82" y="176"/><use href="#k2-senator" x="104" y="176"/>
+
+        <!-- Bänke rechts -->
+        <rect x="270" y="128" width="130" height="8" fill="#6b4630"/>
+        <rect x="270" y="136" width="130" height="16" fill="#5a3b28"/>
+        <use href="#k2-senator" x="300" y="128"/><use href="#k2-senator" x="322" y="128"/><use href="#k2-senator" x="344" y="128"/><use href="#k2-senator" x="366" y="128"/><use href="#k2-senator" x="388" y="128"/>
+        <rect x="260" y="152" width="140" height="8" fill="#6b4630"/>
+        <rect x="260" y="160" width="140" height="16" fill="#5a3b28"/>
+        <use href="#k2-senator" x="276" y="152"/><use href="#k2-senator" x="298" y="152"/><use href="#k2-senator" x="320" y="152"/><use href="#k2-senator" x="342" y="152"/><use href="#k2-senator" x="364" y="152"/><use href="#k2-senator" x="386" y="152"/>
+        <rect x="250" y="176" width="150" height="8" fill="#6b4630"/>
+        <rect x="250" y="184" width="150" height="21" fill="#5a3b28"/>
+        <use href="#k2-senator" x="318" y="176"/><use href="#k2-senator" x="340" y="176"/><use href="#k2-senator" x="362" y="176"/><use href="#k2-senator" x="384" y="176"/>
+
+        <!-- Konsul auf dem Amtsstuhl -->
+        <rect x="172" y="182" width="56" height="23" fill="#7a5236"/>
+        <rect x="168" y="178" width="64" height="5" fill="#9a6e4b"/>
+        <use href="#k2-senator" x="200" y="174"/>
+        <rect x="197" y="158" width="3" height="16" fill="#7a2e2e"/>
+        <path d="M191,178 L209,166 M191,166 L209,178" stroke="#e8d9bd" stroke-width="2"/>
+
+        <!-- Cato hält seine Rede -->
+        <g transform="translate(140,248)">
+          <ellipse cx="0" cy="0" rx="26" ry="4" fill="#000" opacity="0.2"/>
+          <path d="M-20,0 C-23,-30 -19,-55 -12,-64 L12,-64 C19,-55 23,-30 20,0 Z" fill="#f8f1e2"/>
+          <rect x="-9" y="-64" width="5" height="26" fill="#7a2e2e"/>
+          <path d="M-19,-20 C-5,-14 8,-40 12,-64" stroke="#d8c7a6" stroke-width="2" fill="none"/>
+          <g stroke="#d8c7a6" stroke-width="1.5" fill="none" stroke-linecap="round">
+            <path d="M-8,-12 C-8,-6 -9,-3 -10,0"/>
+            <path d="M8,-30 C11,-18 11,-8 10,0"/>
+          </g>
+          <circle cx="19" cy="-30" r="4" fill="#d9a06b"/>
+          <g class="ill-redner">
+            <path d="M-12,-60 L-26,-86" stroke="#f8f1e2" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="-27" cy="-89" r="4.5" fill="#d9a06b"/>
+          </g>
+          <rect x="-5" y="-71" width="10" height="8" fill="#cf9461"/>
+          <circle cx="0" cy="-80" r="11" fill="#d9a06b"/>
+          <path d="M-11,-82 C-11,-93 11,-93 11,-82 C8,-87 -8,-87 -11,-82 Z" fill="#3e2c20"/>
+          <g stroke="#3e2c20" stroke-width="1.5" stroke-linecap="round">
+            <path d="M-6,-84 L-2,-82"/>
+            <path d="M6,-84 L2,-82"/>
+          </g>
+          <circle cx="-4" cy="-80" r="1.3" fill="#2b1d14"/>
+          <circle cx="4" cy="-80" r="1.3" fill="#2b1d14"/>
+          <ellipse cx="0" cy="-74" rx="3" ry="2.2" fill="#6b2626"/>
+        </g>
+
+        <!-- Sprechblase -->
+        <ellipse cx="185" cy="128" rx="26" ry="13" fill="#fffaf0" stroke="#7a5236" stroke-width="1"/>
+        <polygon points="166,134 152,160 174,138" fill="#fffaf0"/>
+        <circle class="ill-punkt" cx="175" cy="128" r="3" fill="#3a2419"/>
+        <circle class="ill-punkt ill-punkt-2" cx="185" cy="128" r="3" fill="#3a2419"/>
+        <circle class="ill-punkt ill-punkt-3" cx="195" cy="128" r="3" fill="#3a2419"/>
+
+        <!-- Lucius schläft -->
+        <rect x="250" y="226" width="120" height="8" fill="#6b4630"/>
+        <rect x="256" y="234" width="6" height="20" fill="#5a3b28"/>
+        <rect x="358" y="234" width="6" height="20" fill="#5a3b28"/>
+        <g transform="translate(300,226)">
+          <path d="M-14,0 C-15,-20 -10,-34 0,-36 C10,-34 15,-20 14,0 Z" fill="#f3ead8"/>
+          <rect x="-10" y="0" width="7" height="22" fill="#efe3cc"/>
+          <rect x="3" y="0" width="7" height="22" fill="#efe3cc"/>
+          <g transform="rotate(25 0 -36)">
+            <rect x="-4" y="-42" width="8" height="7" fill="#cf9461"/>
+            <circle cx="0" cy="-49" r="9" fill="#d9a06b"/>
+            <path d="M-9,-51 C-9,-60 9,-60 9,-51 C6,-55 -6,-55 -9,-51 Z" fill="#6b4630"/>
+            <path d="M-5,-49 q2,2 4,0 M2,-49 q2,2 4,0" stroke="#3e2c20" stroke-width="1.2" fill="none"/>
+          </g>
+        </g>
+        <text class="ill-zzz" x="318" y="186" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#3a2419">z</text>
+        <text class="ill-zzz ill-zzz-2" x="326" y="176" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#3a2419">Z</text>
+      </svg>
+
       <h1>Kapitel 2 &middot; In der Kurie</h1>
       <p class="datum">Rom, 60 v. Chr. – derselbe Morgen</p>
 
@@ -727,6 +920,125 @@
 
     <!-- ================= KAPITEL 3 ================= -->
     <section class="kapitel" id="kapitel-3">
+      <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Im Morgennebel reitet Caesar mit rotem Umhang in den Rubikon. Hinter ihm stehen seine Soldaten mit dem Legionsadler, im Vordergrund liegt ein Würfel.">
+        <defs>
+          <linearGradient id="k3-himmel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7d8ea8"/>
+            <stop offset="60%" stop-color="#c9a184"/>
+            <stop offset="100%" stop-color="#e8b98a"/>
+          </linearGradient>
+          <linearGradient id="k3-wasser" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7a9bb0"/>
+            <stop offset="100%" stop-color="#4b6f88"/>
+          </linearGradient>
+          <g id="k3-soldat">
+            <rect x="-4" y="-14" width="3" height="14" fill="#2b1d14"/>
+            <rect x="1" y="-14" width="3" height="14" fill="#2b1d14"/>
+            <rect x="-6" y="-30" width="12" height="17" fill="#8a2e2e"/>
+            <rect x="-6" y="-30" width="12" height="9" fill="#6b5a45"/>
+            <circle cx="0" cy="-34" r="4.5" fill="#b98352"/>
+            <path d="M-5,-34 A5,5 0 0 1 5,-34 Z" fill="#9a8a6a"/>
+            <rect x="-1" y="-42" width="2" height="5" fill="#a33a2e"/>
+            <line x1="7" y1="-52" x2="7" y2="0" stroke="#4a3a2a" stroke-width="1.5"/>
+            <polygon points="5,-52 9,-52 7,-58" fill="#9a8a6a"/>
+            <rect x="-11" y="-28" width="7" height="16" rx="2" fill="#a33a2e" stroke="#d9a441" stroke-width="1"/>
+          </g>
+        </defs>
+
+        <!-- Himmel, Hügel -->
+        <rect x="0" y="0" width="400" height="175" fill="url(#k3-himmel)"/>
+        <circle class="ill-sonne" cx="90" cy="120" r="18" fill="#f6d9a6" opacity="0.8"/>
+        <path d="M0,150 Q70,118 150,140 T300,130 T400,138 L400,175 L0,175 Z" fill="#8e8aa0" opacity="0.6"/>
+        <rect x="0" y="150" width="400" height="26" fill="#8a865a"/>
+        <path class="ill-vogel" d="M260,60 q5,-7 10,0 q5,-7 10,0" stroke="#3a2a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- Fluss -->
+        <rect x="0" y="172" width="400" height="36" fill="url(#k3-wasser)"/>
+        <g stroke="#c4dbe8" stroke-width="1.5" stroke-dasharray="24 16" opacity="0.7" fill="none">
+          <path class="ill-fluss" d="M0,182 L400,182"/>
+          <path class="ill-fluss ill-fluss-2" d="M0,192 L400,192"/>
+          <path class="ill-fluss" d="M0,201 L400,201"/>
+        </g>
+        <g class="ill-wolke" fill="#fff" opacity="0.3">
+          <ellipse cx="110" cy="175" rx="70" ry="5"/>
+          <ellipse cx="320" cy="170" rx="60" ry="4"/>
+        </g>
+
+        <!-- Ufer, auf dem das Heer steht -->
+        <rect x="0" y="206" width="400" height="54" fill="#7f6b3e"/>
+        <g stroke="#5a4a2a" stroke-width="1.5" stroke-linecap="round">
+          <path d="M30,250 l-2,-6 M33,250 l0,-7 M36,250 l2,-6"/>
+          <path d="M210,248 l-2,-6 M213,248 l0,-7 M216,248 l2,-6"/>
+          <path d="M300,252 l-2,-6 M303,252 l0,-7 M306,252 l2,-6"/>
+        </g>
+
+        <!-- Soldaten -->
+        <use href="#k3-soldat" transform="translate(22,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(40,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(58,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(76,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(94,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(112,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(130,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(148,220) scale(0.8)"/>
+        <use href="#k3-soldat" transform="translate(30,244)"/>
+        <use href="#k3-soldat" transform="translate(52,244)"/>
+        <use href="#k3-soldat" transform="translate(74,244)"/>
+        <use href="#k3-soldat" transform="translate(96,244)"/>
+        <use href="#k3-soldat" transform="translate(118,244)"/>
+        <use href="#k3-soldat" transform="translate(140,244)"/>
+        <use href="#k3-soldat" transform="translate(162,244)"/>
+
+        <!-- Legionsadler mit Feldzeichen -->
+        <line x1="190" y1="140" x2="190" y2="244" stroke="#6b4630" stroke-width="3"/>
+        <path d="M174,142 Q182,130 190,137 Q198,130 206,142 Q198,139 190,144 Q182,139 174,142 Z" fill="#d9a441"/>
+        <circle cx="190" cy="134" r="3" fill="#d9a441"/>
+        <line x1="178" y1="150" x2="202" y2="150" stroke="#d9a441" stroke-width="2"/>
+        <g class="ill-fahne">
+          <rect x="180" y="151" width="20" height="24" fill="#a33a2e"/>
+          <text x="190" y="166" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" font-weight="bold" fill="#f1d18a">SPQR</text>
+        </g>
+
+        <!-- Caesar auf seinem Pferd im Fluss -->
+        <g transform="translate(290,200)">
+          <rect x="-22" y="-22" width="5" height="22" fill="#4a2f20"/>
+          <rect x="-12" y="-22" width="5" height="22" fill="#4a2f20"/>
+          <rect x="14" y="-22" width="5" height="22" fill="#4a2f20"/>
+          <rect x="22" y="-22" width="5" height="22" fill="#4a2f20"/>
+          <path d="M-30,-32 C-42,-28 -44,-14 -40,-6" stroke="#3a2419" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-30" rx="30" ry="13" fill="#5a3b28"/>
+          <path d="M18,-38 L32,-62 L42,-58 L30,-30 Z" fill="#5a3b28"/>
+          <path d="M32,-62 L50,-55 L51,-49 L41,-49 L37,-54 Z" fill="#5a3b28"/>
+          <path d="M33,-62 L35,-68 L38,-61 Z" fill="#4a2f20"/>
+          <path d="M20,-40 L33,-63 L29,-58 L17,-37 Z" fill="#2b1d14"/>
+          <circle cx="43" cy="-56" r="1.2" fill="#1a110c"/>
+          <!-- Reiter -->
+          <path d="M-4,-62 C-20,-58 -32,-44 -30,-32 L-2,-40 Z" fill="#a33a2e"/>
+          <rect x="-4" y="-64" width="12" height="24" rx="2" fill="#c9a77c"/>
+          <rect x="0" y="-44" width="5" height="18" fill="#d9a06b"/>
+          <path d="M8,-60 L18,-50" stroke="#c9a77c" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="2" cy="-72" r="6.5" fill="#d9a06b"/>
+          <path d="M-4.5,-73 C-4.5,-80 8.5,-80 8.5,-73" stroke="#4f7a2e" stroke-width="2.5" fill="none"/>
+        </g>
+        <path d="M240,196 Q250,192 260,196 T280,196 T300,196 T320,196 T340,196 L340,207 L240,207 Z" fill="#50748d"/>
+        <path d="M250,198 q6,-3 12,0 M300,199 q6,-3 12,0" stroke="#c4dbe8" stroke-width="1.2" fill="none"/>
+
+        <!-- Der Würfel ist gefallen -->
+        <g class="ill-wuerfel" stroke="#3a2419" stroke-width="0.8">
+          <polygon points="355,212 373,221 355,230 337,221" fill="#fffaf0"/>
+          <polygon points="337,221 355,230 355,250 337,241" fill="#e6dccb"/>
+          <polygon points="355,230 373,221 373,241 355,250" fill="#d4c8b2"/>
+          <g fill="#3a2419" stroke="none">
+            <circle cx="355" cy="221" r="2"/>
+            <circle cx="342" cy="229" r="1.7"/>
+            <circle cx="350" cy="243" r="1.7"/>
+            <circle cx="360" cy="230" r="1.7"/>
+            <circle cx="364" cy="235.5" r="1.7"/>
+            <circle cx="368" cy="241" r="1.7"/>
+          </g>
+        </g>
+      </svg>
+
       <h1>Kapitel 3 &middot; Der Würfel ist gefallen</h1>
       <p class="datum">Rom, 49 v. Chr. – elf Jahre später</p>
 
@@ -844,6 +1156,142 @@
 
     <!-- ================= KAPITEL 4 ================= -->
     <section class="kapitel" id="kapitel-4">
+      <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Eine Marmorstatue des Augustus mit Lorbeerkranz und erhobenem Arm steht auf einem Sockel mit der Inschrift „Sohn des Göttlichen“. Vor ihr steigt Rauch von einem Altar auf, zwei Senatoren verbeugen sich, daneben steht ein Korb mit Brot.">
+        <defs>
+          <linearGradient id="k4-himmel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f6e2b5"/>
+            <stop offset="100%" stop-color="#e9b97a"/>
+          </linearGradient>
+          <linearGradient id="k4-marmor" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#d9cfbf"/>
+            <stop offset="55%" stop-color="#f6f1e8"/>
+            <stop offset="100%" stop-color="#e6ddcf"/>
+          </linearGradient>
+          <g id="k4-verbeugung">
+            <ellipse cx="0" cy="0" rx="10" ry="2" fill="#000" opacity="0.15"/>
+            <g transform="rotate(-18)">
+              <path d="M-8,0 C-9,-14 -6,-26 0,-28 C6,-26 9,-14 8,0 Z" fill="#efe5d2"/>
+              <rect x="-4" y="-27" width="3" height="20" fill="#7a2e2e" opacity="0.8"/>
+              <circle cx="0" cy="-33" r="5" fill="#cf9461"/>
+              <path d="M-5,-34 C-5,-39 5,-39 5,-34 C3,-36 -3,-36 -5,-34 Z" fill="#8a7a6a"/>
+            </g>
+          </g>
+        </defs>
+
+        <!-- Himmel mit Strahlen -->
+        <rect x="0" y="0" width="400" height="216" fill="url(#k4-himmel)"/>
+        <g class="ill-strahlen" fill="#fff6dc" opacity="0.4">
+          <polygon points="200,80 498.9,53.8 498.9,106.2"/>
+          <polygon points="200,80 471.9,206.8 445.8,252.1"/>
+          <polygon points="200,80 372.1,325.8 326.8,351.9"/>
+          <polygon points="200,80 226.2,378.9 173.8,378.9"/>
+          <polygon points="200,80 73.2,351.9 27.9,325.8"/>
+          <polygon points="200,80 -45.8,252.1 -71.9,206.8"/>
+          <polygon points="200,80 -98.9,106.2 -98.9,53.8"/>
+          <polygon points="200,80 -71.9,-46.8 -45.8,-92.1"/>
+          <polygon points="200,80 27.9,-165.8 73.2,-191.9"/>
+          <polygon points="200,80 173.8,-218.9 226.2,-218.9"/>
+          <polygon points="200,80 326.8,-191.9 372.1,-165.8"/>
+          <polygon points="200,80 445.8,-92.1 471.9,-46.8"/>
+        </g>
+
+        <!-- Säulenhallen links und rechts -->
+        <g fill="url(#k4-marmor)">
+          <rect x="0" y="78" width="108" height="10"/>
+          <rect x="10" y="88" width="12" height="128"/>
+          <rect x="44" y="88" width="12" height="128"/>
+          <rect x="78" y="88" width="12" height="128"/>
+          <rect x="292" y="78" width="108" height="10"/>
+          <rect x="310" y="88" width="12" height="128"/>
+          <rect x="344" y="88" width="12" height="128"/>
+          <rect x="378" y="88" width="12" height="128"/>
+        </g>
+
+        <!-- Boden -->
+        <rect x="0" y="214" width="400" height="46" fill="#cdb48a"/>
+        <g stroke="#9a7d55" stroke-opacity="0.35">
+          <line x1="0" y1="236" x2="400" y2="236"/>
+          <line x1="60" y1="214" x2="40" y2="260"/>
+          <line x1="140" y1="214" x2="130" y2="260"/>
+          <line x1="260" y1="214" x2="270" y2="260"/>
+          <line x1="340" y1="214" x2="360" y2="260"/>
+        </g>
+
+        <!-- Sockel mit Inschrift -->
+        <rect x="158" y="212" width="84" height="7" fill="#d9cfbf"/>
+        <rect x="165" y="172" width="70" height="41" fill="url(#k4-marmor)"/>
+        <rect x="160" y="166" width="80" height="7" fill="#efe8dc"/>
+        <text x="200" y="187" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1" fill="#6b5a45">IMP · CAESAR</text>
+        <text x="200" y="199" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="1" fill="#6b5a45">DIVI · F · AVGVSTVS</text>
+
+        <!-- Statue des Augustus -->
+        <g>
+          <ellipse cx="193" cy="165" rx="6" ry="2.5" fill="#d6cbb8"/>
+          <ellipse cx="208" cy="165" rx="6" ry="2.5" fill="#d6cbb8"/>
+          <path d="M188,140 L190,164 L197,164 L198,140 Z" fill="#ece5d8"/>
+          <path d="M203,140 L205,164 L212,164 L212,140 Z" fill="#e6ddcf"/>
+          <path d="M184,118 L216,118 L218,142 L182,142 Z" fill="#e6ddcf"/>
+          <g stroke="#cfc4b0" stroke-width="1">
+            <line x1="190" y1="124" x2="189" y2="142"/>
+            <line x1="197" y1="124" x2="197" y2="142"/>
+            <line x1="204" y1="124" x2="204" y2="142"/>
+            <line x1="211" y1="124" x2="212" y2="142"/>
+          </g>
+          <path d="M184,90 C183,104 184,114 186,120 L214,120 C216,114 217,104 216,90 C208,86 192,86 184,90 Z" fill="#f3ede2"/>
+          <circle cx="200" cy="104" r="5" fill="none" stroke="#d6cbb8" stroke-width="1.2"/>
+          <path d="M214,90 C224,96 228,118 226,140 L218,142 C220,124 218,106 212,96 Z" fill="#e2d8c6"/>
+          <path d="M186,118 C196,124 210,124 222,116 L224,124 C212,132 196,132 184,126 Z" fill="#e2d8c6"/>
+          <line x1="226" y1="96" x2="226" y2="165" stroke="#cfc4b0" stroke-width="2.5"/>
+          <circle cx="225" cy="128" r="3.5" fill="#f3ede2"/>
+          <path d="M188,92 L168,64" stroke="#f3ede2" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="166" cy="61" r="4" fill="#f3ede2"/>
+          <rect x="196" y="78" width="8" height="10" fill="#ece5d8"/>
+          <circle cx="200" cy="72" r="10" fill="#f3ede2"/>
+          <path d="M190,70 C190,60 210,60 210,70 C206,65 194,65 190,70 Z" fill="#e2d8c6"/>
+          <path d="M190,69 C192,61 208,61 210,69" stroke="#d9a441" stroke-width="2.5" fill="none"/>
+          <g fill="#d9a441">
+            <ellipse cx="192" cy="65" rx="2.5" ry="1.3" transform="rotate(-50 192 65)"/>
+            <ellipse cx="200" cy="61.5" rx="2.5" ry="1.3"/>
+            <ellipse cx="208" cy="65" rx="2.5" ry="1.3" transform="rotate(50 208 65)"/>
+          </g>
+          <g stroke="#b9ad98" stroke-width="1" stroke-linecap="round">
+            <path d="M195,73 L198,73"/>
+            <path d="M202,73 L205,73"/>
+          </g>
+          <path d="M184,90 C183,104 184,114 186,120 L190,120 C188,112 187,100 188,90 Z" fill="#000" opacity="0.06"/>
+        </g>
+
+        <!-- Altar mit Opferrauch -->
+        <rect x="118" y="200" width="30" height="22" fill="url(#k4-marmor)"/>
+        <rect x="115" y="196" width="36" height="5" fill="#efe8dc"/>
+        <path d="M128,196 C127,190 131,187 133,183 C135,187 139,190 138,196 Z" fill="#e8873a"/>
+        <path d="M131,196 C131,192 133,190 133,188 C134,190 136,192 135,196 Z" fill="#f6d28f"/>
+        <g stroke="#a89a85" stroke-width="3" fill="none" stroke-linecap="round">
+          <path class="ill-rauch" d="M133,182 C128,174 138,168 133,160"/>
+          <path class="ill-rauch ill-rauch-2" d="M134,182 C139,174 129,168 134,160"/>
+        </g>
+
+        <!-- Senatoren verbeugen sich -->
+        <use href="#k4-verbeugung" transform="translate(276,240)"/>
+        <use href="#k4-verbeugung" transform="translate(304,242)"/>
+
+        <!-- Korb mit Brot -->
+        <g transform="translate(46,238)">
+          <ellipse cx="0" cy="12" rx="26" ry="3" fill="#000" opacity="0.15"/>
+          <ellipse cx="-10" cy="-2" rx="11" ry="7" fill="#c98b4a"/>
+          <ellipse cx="9" cy="-3" rx="11" ry="7" fill="#b97a3c"/>
+          <ellipse cx="0" cy="-7" rx="10" ry="6.5" fill="#d59a58"/>
+          <g stroke="#8a5a2a" stroke-width="1" fill="none">
+            <path d="M-4,-9 l8,0 M-14,-4 l6,0 M5,-5 l7,0"/>
+          </g>
+          <path d="M-24,-1 L24,-1 L19,12 L-19,12 Z" fill="#9a6a3a"/>
+          <g stroke="#7a5228" stroke-width="1">
+            <line x1="-22" y1="4" x2="22" y2="4"/>
+            <line x1="-20" y1="8" x2="20" y2="8"/>
+          </g>
+        </g>
+      </svg>
+
       <h1>Kapitel 4 &middot; Der erste Bürger</h1>
       <p class="datum">Rom, 27 v. Chr. – siebzehn Jahre später</p>
 
@@ -981,6 +1429,104 @@
 
     <!-- ================= KAPITEL 5 ================= -->
     <section class="kapitel" id="kapitel-5">
+      <svg class="illustration" viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: Zwei alte Senatoren sitzen bei Sonnenuntergang von hinten gesehen auf den Stufen der Kurie. Einer legt dem anderen den Arm um die Schulter. In der Ferne steht die Statue des Augustus vor der Silhouette Roms.">
+        <defs>
+          <linearGradient id="k5-himmel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2f2f52"/>
+            <stop offset="45%" stop-color="#8a4f5f"/>
+            <stop offset="75%" stop-color="#d97a4a"/>
+            <stop offset="100%" stop-color="#f2b064"/>
+          </linearGradient>
+          <radialGradient id="k5-glut" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#ffe2a8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#ffe2a8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Abendhimmel -->
+        <rect x="0" y="0" width="400" height="204" fill="url(#k5-himmel)"/>
+        <g fill="#fff">
+          <circle class="ill-stern" cx="40" cy="25" r="1.3"/>
+          <circle class="ill-stern" cx="90" cy="14" r="1" style="animation-delay: -1s"/>
+          <circle class="ill-stern" cx="150" cy="36" r="1.2" style="animation-delay: -2s"/>
+          <circle class="ill-stern" cx="230" cy="18" r="1.3" style="animation-delay: -0.5s"/>
+          <circle class="ill-stern" cx="275" cy="42" r="1" style="animation-delay: -1.7s"/>
+          <circle class="ill-stern" cx="365" cy="22" r="1.3" style="animation-delay: -2.4s"/>
+          <circle class="ill-stern" cx="120" cy="58" r="0.9" style="animation-delay: -1.2s"/>
+        </g>
+        <circle cx="315" cy="190" r="60" fill="url(#k5-glut)"/>
+        <circle class="ill-sonne" cx="315" cy="192" r="26" fill="#ffd28a"/>
+        <path class="ill-vogel" d="M60,80 q5,-7 10,0 q5,-7 10,0" stroke="#2b1d24" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path class="ill-vogel ill-vogel-2" d="M110,60 q4,-6 8,0 q4,-6 8,0" stroke="#2b1d24" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+        <!-- Silhouette Roms -->
+        <g fill="#4a2e3a">
+          <rect x="0" y="182" width="400" height="22"/>
+          <rect x="10" y="168" width="30" height="16"/>
+          <polygon points="48,168 82,150 116,168"/>
+          <rect x="50" y="168" width="64" height="16"/>
+          <rect x="126" y="172" width="40" height="12"/>
+          <rect x="172" y="162" width="26" height="22"/>
+          <polygon points="170,162 185,154 200,162"/>
+          <rect x="350" y="170" width="50" height="14"/>
+          <path d="M335,184 C330,170 332,150 337,136 C342,150 344,170 339,184 Z"/>
+          <path d="M222,184 C218,172 219,156 223,144 C227,156 228,172 225,184 Z"/>
+          <!-- Augustus-Statue auf hohem Sockel -->
+          <rect x="244" y="150" width="20" height="34"/>
+          <rect x="241" y="146" width="26" height="5"/>
+          <path d="M248,146 L250,124 L258,124 L260,146 Z"/>
+          <circle cx="254" cy="119" r="5"/>
+          <path d="M251,127 L242,110" stroke="#4a2e3a" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g fill="#5a3442" opacity="0.6">
+          <rect x="54" y="170" width="4" height="14"/><rect x="66" y="170" width="4" height="14"/>
+          <rect x="78" y="170" width="4" height="14"/><rect x="90" y="170" width="4" height="14"/>
+          <rect x="102" y="170" width="4" height="14"/>
+        </g>
+
+        <!-- Stufen der Kurie -->
+        <rect x="0" y="200" width="400" height="16" fill="#b07a5a"/>
+        <rect x="0" y="216" width="400" height="8" fill="#7a4c3c"/>
+        <rect x="0" y="224" width="400" height="16" fill="#a8735a"/>
+        <rect x="0" y="240" width="400" height="8" fill="#6e4436"/>
+        <rect x="0" y="248" width="400" height="12" fill="#9c6a52"/>
+        <g stroke="#f2b064" stroke-opacity="0.5" stroke-width="1.5">
+          <line x1="0" y1="200" x2="400" y2="200"/>
+          <line x1="0" y1="224" x2="400" y2="224"/>
+          <line x1="0" y1="248" x2="400" y2="248"/>
+        </g>
+
+        <!-- Du (links) -->
+        <ellipse cx="170" cy="215" rx="24" ry="3" fill="#000" opacity="0.3"/>
+        <g transform="translate(170,214)">
+          <path d="M-18,0 C-20,-20 -14,-38 0,-40 C14,-38 20,-20 18,0 Z" fill="#e6dac4"/>
+          <path d="M-18,0 C-20,-20 -14,-38 0,-40 C-6,-30 -8,-14 -6,0 Z" fill="#000" opacity="0.12"/>
+          <path d="M-12,-30 C-4,-20 6,-26 14,-34" stroke="#cdbfa5" stroke-width="1.5" fill="none"/>
+          <path d="M10,-37 C17,-30 19,-14 18,0" stroke="#f6c07a" stroke-width="2" fill="none"/>
+          <rect x="-4" y="-44" width="8" height="6" fill="#a87650"/>
+          <ellipse cx="-9" cy="-48" rx="2" ry="3.5" fill="#b8865c"/>
+          <ellipse cx="9" cy="-48" rx="2" ry="3.5" fill="#b8865c"/>
+          <circle cx="0" cy="-49" r="9" fill="#b8865c"/>
+          <path d="M-9,-48 C-9,-41 9,-41 9,-48 C6,-44 -6,-44 -9,-48 Z" fill="#eeeae2"/>
+        </g>
+
+        <!-- Lucius (rechts), mit Stock -->
+        <line x1="236" y1="214" x2="244" y2="168" stroke="#5a3b28" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="214" cy="215" rx="22" ry="3" fill="#000" opacity="0.3"/>
+        <g transform="translate(214,214) rotate(-6) scale(0.95)">
+          <path d="M-18,0 C-20,-20 -14,-38 0,-40 C14,-38 20,-20 18,0 Z" fill="#e2d5bd"/>
+          <path d="M-18,0 C-20,-20 -14,-38 0,-40 C-6,-30 -8,-14 -6,0 Z" fill="#000" opacity="0.12"/>
+          <path d="M10,-37 C17,-30 19,-14 18,0" stroke="#f6c07a" stroke-width="2" fill="none"/>
+          <rect x="-4" y="-44" width="8" height="6" fill="#a87650"/>
+          <ellipse cx="-9" cy="-48" rx="2" ry="3.5" fill="#b8865c"/>
+          <ellipse cx="9" cy="-48" rx="2" ry="3.5" fill="#b8865c"/>
+          <circle cx="0" cy="-49" r="9" fill="#b8865c"/>
+          <path d="M-9,-48 C-10,-60 10,-60 9,-48 C9,-43 -9,-43 -9,-48 Z" fill="#c9c4bc"/>
+        </g>
+        <path d="M202,184 C196,176 188,175 181,178" stroke="#e2d5bd" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="180" cy="178" r="3.5" fill="#b8865c"/>
+      </svg>
+
       <h1>Kapitel 5 &middot; Rückblick</h1>
       <p class="datum">Rom, viele Jahre später</p>
 
